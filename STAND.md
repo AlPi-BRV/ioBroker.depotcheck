@@ -1,0 +1,36 @@
+# ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
+
+Stand: 2026-12-16, Version 0.0.1 auf dev (Grundgerüst, noch nicht auf echtem ioBroker getestet)
+Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
+Autor: Alexander Pietz <alex@1-5worlds.de>
+
+## Idee
+Kurse und Wert von Aktien, ETFs, Fonds und Kryptowährungen in ioBroker – kein Trading, nur der Blick aufs Depot.
+Name gewählt am 2026-12-16 (Alternativen waren portfolio, kassensturz, stockcheck); auf npm und in ioBroker.repositories frei.
+Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Version 0.0.7, Juni 2024).
+
+## Arbeitsweise (wie bei ioBroker.violet / github-status)
+- Entwicklung auf `dev`; nach `main` erst nach Alex' Test-OK
+- Veröffentlichung: Alex legt auf GitHub ein Release an (Tag vX.Y.Z auf main) → Workflow test-and-release veröffentlicht per Trusted Publishing auf npm
+- Erste npm-Version von Hand (siehe STAND.md von github-status: npm login --auth-type=web auf dem Pi, Passkey am PC); Trusted Publisher erst kurz vor dem ersten Workflow-Release anlegen (verfällt nach 2 Tagen)
+- Konfiguration wird erzeugt: `python3 tools/i18n_admin.py` (jsonConfig + 11 Sprachen)
+- Versionswechsel: io-package.json (version + news in 11 Sprachen), package.json, README-Changelog
+
+## Grundsätze
+- Nur lesend, keine Anmeldung, kein Zugriff auf Bank/Broker
+- Keine zusätzlichen Abhängigkeiten: HTTP über das eingebaute `fetch` (Node.js >= 22)
+
+## Aufbau
+- main.js – Ablauf je Intervall (10/20/30/60 min): Aktien (Yahoo, 300 ms Pause zwischen Anfragen) → Krypto (CoinGecko, eine Anfrage) → Summen, JSON, HTML → nicht mehr konfigurierte Positionen löschen; Knopf info.refresh
+- lib/yahoo.js – Suche ISIN/WKN → Symbol (bevorzugte Börse, sonst deutsche Börsen, dann US), Kurs über /v8/finance/chart (range=5d, Vortagesschluss aus Tageskursen), Wechselkurs über XXXEUR=X, Pence → Pfund
+- lib/coingecko.js – Kürzel → id über /search (bester Marktkapitalisierungs-Rang), Kurse über /simple/price inkl. 24h-Änderung; Demo-Key im Header x-cg-demo-api-key
+- lib/portfolio.js – Wert, Tagesänderung, Gewinn/Verlust, Summen, Zahlen mit Komma, ISIN-Prüfziffer
+- lib/datapoints.js – Datenpunkte mit Namen in 11 Sprachen; Einheit = Depotwährung
+- lib/render.js – total.json / total.html (VIS: basic – String (unescaped))
+- info.symbols – gefundene Symbole/IDs (Cache, damit die Suche nur einmal läuft; neu bei geänderter ISIN oder Börse)
+
+## Offen / zu prüfen
+- Erster echter Test auf Alex' ioBroker: Yahoo-Suche per ISIN (auch WKN?), Kurse an Xetra, US-Aktien mit Umrechnung, CoinGecko mit/ohne Key
+  (aus der Entwicklungsumgebung waren Yahoo und CoinGecko nicht erreichbar – alles nach den bekannten API-Formaten gebaut und mit simulierten Antworten getestet)
+- Yahoo braucht evtl. Cookie/Crumb, falls der chart-Endpunkt künftig 401 liefert
+- Ideen: Historie (Wert pro Tag), Telegram-Meldung bei ±x %, Anzeige auf dem ESP-Display

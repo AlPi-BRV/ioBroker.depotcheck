@@ -1,0 +1,278 @@
+'use strict';
+// Unit tests of the helper modules with simulated API answers (no network needed)
+const assert = require('node:assert');
+const { describe, it } = require('mocha');
+const { Yahoo, pickQuote, parseChart } = require('../lib/yahoo');
+const { CoinGecko, pickCoin } = require('../lib/coingecko');
+const { position, totals, parseNumber, isIsin, roundPrice } = require('../lib/portfolio');
+const { summaryHtml, summaryRows } = require('../lib/render');
+const { POSITION_STATES, TOTAL_STATES, LANGS } = require('../lib/datapoints');
+const { RateLimitError } = require('../lib/http');
+
+/**
+ * Fake fetch: path (without host) → body or function returning {status, body}.
+ *
+ * @param {Record<string, any>} routes routes
+ */
+function fakeFetch(routes) {
+    const calls = [];
+    const fn = async (url, opts) => {
+        calls.push({ url, headers: opts.headers });
+        const u = new URL(url);
+        const route = routes[u.pathname];
+        let status = 200;
+        let body = route;
+        if (typeof route === 'function') {
+            const r = route(u);
+            status = r.status || 200;
+            body = r.body;
+        } else if (route === undefined) {
+            status = 404;
+            body = { message: 'Not Found' };
+        }
+        return {
+            status,
+            ok: status >= 200 && status < 300,
+            headers: new Map([['retry-after', '30']]),
+            json: async () => body,
+        };
+    };
+    fn.calls = calls;
+    return fn;
+}
+
+const DAY = 86400;
+/** chart answer with daily closes; last entry is "today" */
+function chart(meta, closes, lastTime = 20000 * DAY + 15 * 3600) {
+    const timestamp = closes.map((_, i) => lastTime - (closes.length - 1 - i) * DAY);
+    return {
+        chart: {
+            result: [
+                {
+                    meta: { regularMarketTime: lastTime, gmtoffset: 3600, ...meta },
+                    timestamp,
+                    indicators: { quote: [{ close: closes }] },
+                },
+            ],
+            error: null,
+        },
+    };
+}
+
+describe('lib/portfolio', () => {
+    it('reads numbers with comma or point', () => {
+        assert.strictEqual(parseNumber('12,5'), 12.5);
+        assert.strictEqual(parseNumber('1.234,56'), 1234.56);
+        assert.strictEqual(parseNumber('1,234.56'), 1234.56);
+        assert.strictEqual(parseNumber(' 0.0125 '), 0.0125);
+        assert.strictEqual(parseNumber('85,30 €'), 85.3);
+        assert.strictEqual(parseNumber(7), 7);
+        assert.strictEqual(parseNumber(''), null);
+        assert.strictEqual(parseNumber('abc'), null);
+        assert.strictEqual(parseNumber(undefined), null);
+    });
+
+    it('checks ISINs', () => {
+        assert.ok(isIsin('IE00B4L5Y983'));
+        assert.ok(isIsin('DE0007164600'));
+        assert.ok(isIsin('US0378331005'));
+        assert.ok(!isIsin('IE00B4L5Y984'));
+        assert.ok(!isIsin('A0RPWH'));
+    });
+
+    it('calculates value, day change and profit', () => {
+        const v = position({ price: 110, previous: 100, quantity: 10, buyPrice: 80 });
+        assert.deepStrictEqual(v, {
+            value: 1100,
+            change: 100,
+            changePercent: 10,
+            cost: 800,
+            profit: 300,
+            profitPercent: 37.5,
+        });
+    });
+
+    it('shows only the price without quantity', () => {
+        const v = position({ price: 50, previous: 40, quantity: null, buyPrice: 30 });
+        assert.strictEqual(v.value, null);
+        assert.strictEqual(v.changePercent, 25);
+        assert.strictEqual(v.profit, null);
+    });
+
+    it('sums up the depot; profit only over positions with purchase price', () => {
+        const a = position({ price: 110, previous: 100, quantity: 10, buyPrice: 100 }); // 1100, +100, cost 1000
+        const b = position({ price: 20, previous: 25, quantity: 10, buyPrice: null }); // 200, -50
+        const c = position({ price: null, previous: null, quantity: 5, buyPrice: 1 });
+        const t = totals([a, b, c]);
+        assert.strictEqual(t.value, 1300);
+        assert.strictEqual(t.change, 50);
+        assert.strictEqual(t.changePercent, 4); // 50 / 1250
+        assert.strictEqual(t.cost, 1000);
+        assert.strictEqual(t.profit, 100);
+        assert.strictEqual(t.profitPercent, 10);
+    });
+
+    it('rounds small prices with more decimals', () => {
+        assert.strictEqual(roundPrice(123.456), 123.46);
+        assert.strictEqual(roundPrice(1.234567), 1.2346);
+        assert.strictEqual(roundPrice(0.0123456789), 0.012346);
+        assert.strictEqual(roundPrice(null), null);
+    });
+});
+
+describe('lib/yahoo', () => {
+    const quotes = [
+        { symbol: 'IUSQ.L', exchange: 'LSE', quoteType: 'ETF' },
+        { symbol: 'EUNL.F', exchange: 'FRA', quoteType: 'ETF' },
+        { symbol: 'EUNL.DE', exchange: 'GER', quoteType: 'ETF', longname: 'iShares Core MSCI World' },
+        { symbol: 'XYZ', exchange: 'GER', quoteType: 'OPTION' },
+    ];
+
+    it('picks the wanted exchange', () => {
+        assert.strictEqual(pickQuote(quotes, 'GER').symbol, 'EUNL.DE');
+        assert.strictEqual(pickQuote(quotes, 'FRA').symbol, 'EUNL.F');
+    });
+
+    it('falls back to a German exchange', () => {
+        assert.strictEqual(pickQuote(quotes, 'VIE').symbol, 'EUNL.DE');
+        assert.strictEqual(pickQuote([{ symbol: 'AAPL', exchange: 'NMS', quoteType: 'EQUITY' }], 'GER').symbol, 'AAPL');
+        assert.strictEqual(pickQuote([], 'GER'), null);
+    });
+
+    it('takes the previous close from the daily closes', () => {
+        const q = parseChart(chart({ regularMarketPrice: 105, currency: 'EUR', longName: 'Test AG' }, [99, 100, 105]));
+        assert.strictEqual(q.price, 105);
+        assert.strictEqual(q.previous, 100);
+        assert.strictEqual(q.currency, 'EUR');
+        assert.strictEqual(q.name, 'Test AG');
+    });
+
+    it('uses meta.previousClose when there are no daily values', () => {
+        const q = parseChart(chart({ regularMarketPrice: 10, previousClose: 8, currency: 'USD' }, []));
+        assert.strictEqual(q.previous, 8);
+    });
+
+    it('converts pence to pounds', () => {
+        const q = parseChart(chart({ regularMarketPrice: 250, currency: 'GBp' }, [240, 250]));
+        assert.strictEqual(q.price, 2.5);
+        assert.strictEqual(q.previous, 2.4);
+        assert.strictEqual(q.currency, 'GBP');
+    });
+
+    it('throws on a chart error', () => {
+        assert.throws(
+            () => parseChart({ chart: { result: null, error: { description: 'No data found' } } }),
+            /No data found/,
+        );
+    });
+
+    it('finds the symbol and the price over HTTP', async () => {
+        const f = fakeFetch({
+            '/v1/finance/search': { quotes },
+            '/v8/finance/chart/EUNL.DE': chart({ regularMarketPrice: 101.5, currency: 'EUR' }, [100, 101.5]),
+            '/v8/finance/chart/USDEUR%3DX': chart({ regularMarketPrice: 0.9, currency: 'EUR' }, [0.92, 0.9]),
+        });
+        const y = new Yahoo({ fetch: f });
+        const s = await y.findSymbol('IE00B4L5Y983', 'GER');
+        assert.strictEqual(s.symbol, 'EUNL.DE');
+        assert.strictEqual(s.name, 'iShares Core MSCI World');
+        const q = await y.quote('EUNL.DE');
+        assert.strictEqual(q.price, 101.5);
+        const r = await y.rate('USD', 'EUR');
+        assert.deepStrictEqual(r, { rate: 0.9, previous: 0.92 });
+        assert.deepStrictEqual(await y.rate('EUR', 'EUR'), { rate: 1, previous: 1 });
+        assert.ok(f.calls[0].headers['User-Agent'].startsWith('Mozilla'));
+    });
+
+    it('reports too many requests', async () => {
+        const y = new Yahoo({ fetch: fakeFetch({ '/v8/finance/chart/X': () => ({ status: 429, body: {} }) }) });
+        await assert.rejects(() => y.quote('X'), RateLimitError);
+    });
+});
+
+describe('lib/coingecko', () => {
+    it('takes the coin with the best rank for a symbol', () => {
+        const coins = [
+            { id: 'fake-btc', symbol: 'BTC', name: 'Fake', market_cap_rank: null },
+            { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', market_cap_rank: 1 },
+            { id: 'wrapped-bitcoin', symbol: 'WBTC', market_cap_rank: 20 },
+        ];
+        assert.strictEqual(pickCoin(coins, 'btc').id, 'bitcoin');
+        assert.strictEqual(pickCoin(coins, 'ETH'), null);
+    });
+
+    it('reads all prices in one request and sends the API key', async () => {
+        const f = fakeFetch({
+            '/api/v3/simple/price': u => ({
+                body: u.searchParams.get('ids') === 'bitcoin,ethereum,nothing' && {
+                    bitcoin: { eur: 90000, eur_24h_change: 2.5, last_updated_at: 1700000000 },
+                    ethereum: { eur: 3000 },
+                },
+            }),
+        });
+        const cg = new CoinGecko({ fetch: f, apiKey: 'abc' });
+        const p = await cg.prices(['bitcoin', 'ethereum', 'nothing'], 'EUR');
+        assert.strictEqual(p.bitcoin.price, 90000);
+        assert.strictEqual(p.bitcoin.changePercent, 2.5);
+        assert.strictEqual(p.bitcoin.time, 1700000000000);
+        assert.strictEqual(p.ethereum.changePercent, null);
+        assert.strictEqual(p.nothing.price, null);
+        assert.strictEqual(f.calls.length, 1);
+        assert.strictEqual(f.calls[0].headers['x-cg-demo-api-key'], 'abc');
+    });
+
+    it('finds the id over HTTP', async () => {
+        const f = fakeFetch({
+            '/api/v3/search': { coins: [{ id: 'solana', symbol: 'SOL', name: 'Solana', market_cap_rank: 5 }] },
+        });
+        const cg = new CoinGecko({ fetch: f });
+        assert.deepStrictEqual(await cg.findId('sol'), { id: 'solana', name: 'Solana' });
+        assert.strictEqual(f.calls[0].headers['x-cg-demo-api-key'], undefined);
+    });
+});
+
+describe('lib/render', () => {
+    const positions = [
+        {
+            kind: 'stock',
+            id: 'IE00B4L5Y983',
+            name: 'MSCI <World>',
+            quantity: 10,
+            price: 100,
+            ...position({ price: 100, previous: 99, quantity: 10, buyPrice: 80 }),
+        },
+        {
+            kind: 'crypto',
+            id: 'BTC',
+            name: 'Bitcoin',
+            quantity: 0.5,
+            price: 90000,
+            error: 'old price',
+            ...position({ price: 90000, previous: 91000, quantity: 0.5, buyPrice: null }),
+        },
+    ];
+
+    it('builds the HTML table (escaped, German)', () => {
+        const html = summaryHtml(positions, totals(positions), { lang: 'de', unit: '€', time: Date.now() });
+        assert.ok(html.includes('MSCI &lt;World&gt;'));
+        assert.ok(html.includes('Aktien &amp; ETFs'));
+        assert.ok(html.includes('Krypto'));
+        assert.ok(html.includes('1.000,00 €'));
+        assert.ok(html.includes('⚠'));
+    });
+
+    it('builds the JSON rows', () => {
+        const rows = summaryRows(positions);
+        assert.strictEqual(rows.length, 2);
+        assert.strictEqual(rows[0].profit, 200);
+        assert.strictEqual(rows[1].error, 'old price');
+    });
+});
+
+describe('lib/datapoints', () => {
+    it('has names in all languages', () => {
+        for (const def of [...Object.values(POSITION_STATES), ...Object.values(TOTAL_STATES)]) {
+            assert.strictEqual(def.names.length, LANGS.length, JSON.stringify(def.names));
+        }
+    });
+});

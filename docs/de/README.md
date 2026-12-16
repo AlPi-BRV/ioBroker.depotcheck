@@ -1,0 +1,94 @@
+<img src="../../admin/depotcheck.png" alt="Depot-Check" width="96" align="right">
+
+# ioBroker.depotcheck – Anleitung
+
+Zeigt Kurse und Wert deiner **Aktien, ETFs, Fonds und Kryptowährungen** in ioBroker – ein schneller Blick, ob das Depot im Plus oder Minus ist. Zum Traden ist der Adapter nicht gedacht.
+
+## Was der Adapter kann
+
+- **Aktien, ETFs und Fonds** per **ISIN** (oder WKN) – das Börsenkürzel sucht der Adapter selbst, z. B. `IE00B4L5Y983` → `EUNL.DE` (Xetra)
+- **Kryptowährungen** per **Kürzel** (`BTC`, `ETH`, `SOL` …)
+- Je Position: **Kurs**, **Veränderung heute** (Krypto: letzte 24 h), **Wert** (Kurs × Stückzahl)
+- Mit Kaufkurs zusätzlich **Gewinn/Verlust** in Euro und Prozent
+- **Summen** fürs ganze Depot: Wert, Veränderung heute, Gewinn/Verlust
+- Kurse in anderen Währungen (z. B. US-Aktien in Dollar) werden in die **Depotwährung umgerechnet**
+- Fertige **HTML-Tabelle für VIS** und dieselbe Tabelle als JSON
+- Abruf alle 10, 20, 30 oder 60 Minuten
+- Liest nur öffentliche Kurse – **kein Zugriff auf Bank- oder Brokerkonten**, keine Anmeldung nötig
+
+## Datenquellen
+
+- **Aktien, ETFs, Fonds und Wechselkurse: Yahoo Finance** – ohne Anmeldung und ohne Key. Eine Abfrage pro Position und Abruf.
+- **Krypto: CoinGecko** – alle Coins in **einer** Abfrage pro Abruf. Geht ohne Key; ein kostenloser **Demo-API-Key** macht es zuverlässiger (10.000 Abfragen im Monat – bei Abruf alle 10 Minuten braucht der Adapter gut 4.300).
+
+Kostenlose Kurse sind meist **etwa 15 Minuten verzögert**. Yahoo hat keine offizielle Schnittstelle – ändert Yahoo etwas, braucht der Adapter eventuell ein Update.
+
+## Einstellungen
+
+### Reiter „Depot“
+
+- **Abfrage-Intervall**: 10, 20, 30 oder 60 Minuten
+- **Währung des Depots**: alle Werte werden in dieser Währung angezeigt
+- **Bevorzugte Börse**: z. B. Xetra; ist ein Wert dort nicht gelistet, nimmt der Adapter eine andere deutsche Börse
+- **CoinGecko Demo-API-Key** (optional): kostenlos im [CoinGecko-Entwickler-Dashboard](https://www.coingecko.com/en/developers/dashboard)
+
+### Reiter „Aktien & ETFs“
+
+Eine Zeile pro Wertpapier:
+
+| Spalte | |
+|---|---|
+| Aktiv | Zeile abschalten, ohne sie zu löschen |
+| Name | optional, sonst der Name von der Börse |
+| ISIN | z. B. `IE00B4L5Y983` – das reicht |
+| WKN | nur nötig, wenn keine ISIN da ist |
+| Stückzahl | optional; ohne Stückzahl nur der Kurs |
+| Kaufkurs je Stück | optional, in Depotwährung (bei mehreren Käufen der Durchschnittskurs) |
+| Yahoo-Kürzel | optional, z. B. `EUNL.DE` – wenn die ISIN nicht gefunden wird oder du eine andere Börse willst |
+
+Dezimalkomma oder -punkt gehen beide (`12,5` oder `12.5`).
+
+### Reiter „Krypto“
+
+| Spalte | |
+|---|---|
+| Kürzel | z. B. `BTC` |
+| Stückzahl, Kaufkurs je Stück | wie oben |
+| CoinGecko-ID | optional, z. B. `bitcoin`. Manche Kürzel gibt es mehrfach; der Adapter nimmt dann den Coin mit der größten Marktkapitalisierung. Sicher geht's mit der ID aus der Adresse der Coin-Seite auf coingecko.com |
+
+## Datenpunkte
+
+```
+depotcheck.0
+├── stocks.<ISIN>          ein Kanal je Aktie/ETF/Fonds
+│   ├── name, symbol, exchange, currency
+│   ├── price              Kurs in Depotwährung
+│   ├── changePercent      Veränderung heute in %
+│   ├── change             Wertänderung heute
+│   ├── quantity, value    Stückzahl, Wert
+│   ├── buyPrice, cost     Kaufkurs je Stück, Kaufwert
+│   ├── profit, profitPercent   Gewinn/Verlust
+│   ├── time               Zeitpunkt des Kurses
+│   └── error              leer, wenn alles passt
+├── crypto.<KÜRZEL>        dasselbe je Coin (Veränderung = letzte 24 h)
+├── total
+│   ├── value, change, changePercent
+│   ├── cost, profit, profitPercent   nur Positionen mit Kaufkurs
+│   ├── stocksValue, cryptoValue
+│   ├── json               Tabelle aller Positionen als JSON
+│   └── html               fertige Tabelle für VIS
+└── info
+    ├── connection, lastUpdate, lastError
+    ├── refresh            Knopf: jetzt aktualisieren (höchstens einmal pro Minute)
+    └── symbols            gefundene Kürzel (intern)
+```
+
+Kann ein Kurs nicht gelesen werden, bleiben die letzten Werte stehen und `error` nennt den Grund; die Summen rechnen mit den letzten bekannten Werten.
+
+## VIS
+
+Widget **basic – String (unescaped)** mit dem Objekt `depotcheck.0.total.html`. Die Tabelle übernimmt die Schrift des Widgets; Plus ist grün, Minus rot.
+
+## Hinweis
+
+Der Adapter zeigt nur Kurse aus öffentlichen Quellen. Sie können verzögert, unvollständig oder falsch sein. **Keine Anlageberatung.**

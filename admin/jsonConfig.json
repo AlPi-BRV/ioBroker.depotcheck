@@ -1,0 +1,371 @@
+{
+  "i18n": true,
+  "type": "tabs",
+  "items": {
+    "tabMain": {
+      "type": "panel",
+      "label": "Depot",
+      "items": {
+        "hdrSettings": {
+          "type": "header",
+          "text": "Settings",
+          "size": 3
+        },
+        "interval": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4,
+          "type": "select",
+          "label": "Update interval",
+          "help": "Prices of the free sources are delayed by about 15 minutes anyway",
+          "options": [
+            {
+              "label": "every 10 minutes",
+              "value": 10
+            },
+            {
+              "label": "every 20 minutes",
+              "value": 20
+            },
+            {
+              "label": "every 30 minutes",
+              "value": 30
+            },
+            {
+              "label": "every 60 minutes",
+              "value": 60
+            }
+          ]
+        },
+        "currency": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4,
+          "type": "select",
+          "label": "Currency of the depot",
+          "help": "Prices in other currencies (e.g. US shares) are converted",
+          "options": [
+            {
+              "label": "EUR (€)",
+              "value": "EUR"
+            },
+            {
+              "label": "USD ($)",
+              "value": "USD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "GBP (£)",
+              "value": "GBP"
+            }
+          ]
+        },
+        "exchange": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4,
+          "type": "select",
+          "label": "Preferred exchange for shares and ETFs",
+          "help": "If a security is not listed there, the adapter takes another German exchange",
+          "options": [
+            {
+              "label": "Xetra",
+              "value": "GER"
+            },
+            {
+              "label": "Frankfurt",
+              "value": "FRA"
+            },
+            {
+              "label": "Stuttgart",
+              "value": "STU"
+            },
+            {
+              "label": "München",
+              "value": "MUN"
+            },
+            {
+              "label": "Berlin",
+              "value": "BER"
+            },
+            {
+              "label": "Düsseldorf",
+              "value": "DUS"
+            },
+            {
+              "label": "Hamburg",
+              "value": "HAM"
+            },
+            {
+              "label": "Hannover",
+              "value": "HAN"
+            },
+            {
+              "label": "Wien",
+              "value": "VIE"
+            },
+            {
+              "label": "SIX Swiss Exchange",
+              "value": "EBS"
+            },
+            {
+              "label": "Euronext Amsterdam",
+              "value": "AMS"
+            },
+            {
+              "label": "Euronext Paris",
+              "value": "PAR"
+            },
+            {
+              "label": "London",
+              "value": "LSE"
+            },
+            {
+              "label": "USA (NYSE/Nasdaq)",
+              "value": "US"
+            }
+          ]
+        },
+        "timeout": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4,
+          "type": "number",
+          "label": "Timeout per request (seconds)",
+          "min": 3,
+          "max": 120,
+          "newLine": true
+        },
+        "html": {
+          "type": "checkbox",
+          "label": "Create HTML table for VIS (total.html)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 8,
+          "xl": 8
+        },
+        "hdrCg": {
+          "type": "header",
+          "text": "CoinGecko (crypto prices)",
+          "size": 3
+        },
+        "cgApiKey": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4,
+          "type": "password",
+          "label": "CoinGecko Demo API key (optional, free)",
+          "repeat": false,
+          "visible": true,
+          "help": "Works without key, but the public access is shared and often limited. With a free key: 10,000 requests per month – the adapter needs only one per update."
+        },
+        "cgLink": {
+          "type": "staticLink",
+          "text": "Get a free Demo API key at CoinGecko",
+          "href": "https://www.coingecko.com/en/developers/dashboard",
+          "newLine": true,
+          "button": false,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "disclaimer": {
+          "type": "staticText",
+          "text": "Only prices are read. The adapter has no access to a bank or broker account. Not an investment advice; prices may be delayed or wrong.",
+          "newLine": true,
+          "style": {
+            "marginTop": 16,
+            "opacity": 0.8
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "_donate": {
+          "type": "staticImage",
+          "src": "coffee.png",
+          "href": "https://buymeacoffee.com/alpi_brv",
+          "newLine": true,
+          "style": {
+            "width": 200,
+            "height": 50,
+            "display": "block",
+            "marginLeft": "auto",
+            "marginTop": 16,
+            "marginRight": 16,
+            "marginBottom": 16,
+            "cursor": "pointer"
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        }
+      }
+    },
+    "tabStocks": {
+      "type": "panel",
+      "label": "Shares & ETFs",
+      "items": {
+        "hintStocks": {
+          "type": "staticText",
+          "text": "One row per security. ISIN is enough (e.g. IE00B4L5Y983); the WKN is only for your overview. Quantity and purchase price per unit are optional – without quantity only the price is shown. Decimal comma or point both work.",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "stocks": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "items": [
+            {
+              "type": "checkbox",
+              "attr": "active",
+              "title": "Active",
+              "width": "6%",
+              "default": true
+            },
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name (optional)",
+              "tooltip": "empty = name from the exchange",
+              "width": "20%",
+              "filter": true,
+              "sort": true
+            },
+            {
+              "type": "text",
+              "attr": "isin",
+              "title": "ISIN",
+              "width": "15%",
+              "filter": true
+            },
+            {
+              "type": "text",
+              "attr": "wkn",
+              "title": "WKN",
+              "tooltip": "only needed without ISIN",
+              "width": "10%"
+            },
+            {
+              "type": "text",
+              "attr": "quantity",
+              "title": "Quantity",
+              "width": "12%"
+            },
+            {
+              "type": "text",
+              "attr": "buyPrice",
+              "title": "Purchase price per unit",
+              "tooltip": "in the currency of the depot; average price if bought several times",
+              "width": "15%"
+            },
+            {
+              "type": "text",
+              "attr": "symbol",
+              "title": "Yahoo symbol (optional)",
+              "tooltip": "e.g. EUNL.DE – only if the ISIN is not found or you want a different exchange",
+              "width": "15%"
+            }
+          ]
+        }
+      }
+    },
+    "tabCrypto": {
+      "type": "panel",
+      "label": "Crypto",
+      "items": {
+        "hintCrypto": {
+          "type": "staticText",
+          "text": "One row per coin. The symbol is enough (e.g. BTC, ETH, SOL). If several coins share a symbol, the biggest one is taken – then enter the CoinGecko id (e.g. bitcoin) to be sure.",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "crypto": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "items": [
+            {
+              "type": "checkbox",
+              "attr": "active",
+              "title": "Active",
+              "width": "6%",
+              "default": true
+            },
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name (optional)",
+              "tooltip": "empty = name from the exchange",
+              "width": "20%",
+              "filter": true,
+              "sort": true
+            },
+            {
+              "type": "text",
+              "attr": "symbol",
+              "title": "Symbol",
+              "width": "12%",
+              "filter": true
+            },
+            {
+              "type": "text",
+              "attr": "quantity",
+              "title": "Quantity",
+              "width": "15%"
+            },
+            {
+              "type": "text",
+              "attr": "buyPrice",
+              "title": "Purchase price per unit",
+              "tooltip": "in the currency of the depot; average price if bought several times",
+              "width": "17%"
+            },
+            {
+              "type": "text",
+              "attr": "coinId",
+              "title": "CoinGecko id (optional)",
+              "tooltip": "e.g. bitcoin – from the address of the coin page at coingecko.com",
+              "width": "20%"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

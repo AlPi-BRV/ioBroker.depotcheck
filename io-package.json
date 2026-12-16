@@ -1,0 +1,252 @@
+{
+  "common": {
+    "name": "depotcheck",
+    "version": "0.0.1",
+    "news": {
+      "0.0.1": {
+        "en": "First version: prices of shares, ETFs and funds (by ISIN or WKN, Yahoo Finance) and crypto currencies (CoinGecko), value, change today and profit/loss per position and for the whole depot; HTML table for VIS",
+        "de": "Erste Version: Kurse von Aktien, ETFs und Fonds (per ISIN oder WKN, Yahoo Finance) und Kryptowährungen (CoinGecko), Wert, Tagesveränderung und Gewinn/Verlust je Position und fürs ganze Depot; HTML-Tabelle für VIS",
+        "ru": "Первая версия: курсы акций, ETF и фондов (по ISIN или WKN, Yahoo Finance) и криптовалют (CoinGecko), стоимость, изменение за день и прибыль/убыток по позиции и по всему портфелю; HTML-таблица для VIS",
+        "pt": "Primeira versão: cotações de ações, ETFs e fundos (por ISIN ou WKN, Yahoo Finance) e criptomoedas (CoinGecko), valor, variação do dia e lucro/prejuízo por posição e da carteira inteira; tabela HTML para VIS",
+        "nl": "Eerste versie: koersen van aandelen, ETF’s en fondsen (via ISIN of WKN, Yahoo Finance) en cryptovaluta (CoinGecko), waarde, verandering vandaag en winst/verlies per positie en voor de hele portefeuille; HTML-tabel voor VIS",
+        "fr": "Première version : cours des actions, ETF et fonds (par ISIN ou WKN, Yahoo Finance) et des cryptomonnaies (CoinGecko), valeur, variation du jour et gain/perte par position et pour tout le portefeuille ; tableau HTML pour VIS",
+        "it": "Prima versione: prezzi di azioni, ETF e fondi (tramite ISIN o WKN, Yahoo Finance) e criptovalute (CoinGecko), valore, variazione del giorno e guadagno/perdita per posizione e per l'intero portafoglio; tabella HTML per VIS",
+        "es": "Primera versión: cotizaciones de acciones, ETF y fondos (por ISIN o WKN, Yahoo Finance) y criptomonedas (CoinGecko), valor, variación del día y ganancia/pérdida por posición y de toda la cartera; tabla HTML para VIS",
+        "pl": "Pierwsza wersja: kursy akcji, ETF i funduszy (wg ISIN lub WKN, Yahoo Finance) oraz kryptowalut (CoinGecko), wartość, zmiana dzienna i zysk/strata dla pozycji i całego portfela; tabela HTML dla VIS",
+        "uk": "Перша версія: курси акцій, ETF і фондів (за ISIN або WKN, Yahoo Finance) та криптовалют (CoinGecko), вартість, зміна за день і прибуток/збиток за позицією та для всього портфеля; HTML-таблиця для VIS",
+        "zh-cn": "首个版本：股票、ETF 和基金（按 ISIN 或 WKN，Yahoo Finance）及加密货币（CoinGecko）的价格，每个持仓及整个投资组合的市值、今日涨跌和盈亏；VIS 用 HTML 表格"
+      }
+    },
+    "titleLang": {
+      "en": "Depot check",
+      "de": "Depot-Check",
+      "ru": "Проверка портфеля",
+      "pt": "Verificação da carteira",
+      "nl": "Portefeuillecheck",
+      "fr": "Contrôle du portefeuille",
+      "it": "Controllo portafoglio",
+      "es": "Control de cartera",
+      "pl": "Kontrola portfela",
+      "uk": "Перевірка портфеля",
+      "zh-cn": "投资组合检查"
+    },
+    "desc": {
+      "en": "Prices and value of your shares, ETFs, funds and crypto currencies – with profit/loss and total value of your depot",
+      "de": "Kurse und Wert deiner Aktien, ETFs, Fonds und Kryptowährungen – mit Gewinn/Verlust und Gesamtwert deines Depots",
+      "ru": "Курсы и стоимость ваших акций, ETF, фондов и криптовалют – с прибылью/убытком и общей стоимостью портфеля",
+      "pt": "Cotações e valor das suas ações, ETFs, fundos e criptomoedas – com lucro/prejuízo e valor total da carteira",
+      "nl": "Koersen en waarde van je aandelen, ETF’s, fondsen en cryptovaluta – met winst/verlies en totale waarde van je portefeuille",
+      "fr": "Cours et valeur de vos actions, ETF, fonds et cryptomonnaies – avec gain/perte et valeur totale du portefeuille",
+      "it": "Prezzi e valore di azioni, ETF, fondi e criptovalute – con guadagno/perdita e valore totale del portafoglio",
+      "es": "Cotizaciones y valor de tus acciones, ETF, fondos y criptomonedas – con ganancia/pérdida y valor total de la cartera",
+      "pl": "Kursy i wartość Twoich akcji, ETF, funduszy i kryptowalut – z zyskiem/stratą i łączną wartością portfela",
+      "uk": "Курси й вартість ваших акцій, ETF, фондів і криптовалют – із прибутком/збитком і загальною вартістю портфеля",
+      "zh-cn": "你的股票、ETF、基金和加密货币的价格与市值——含盈亏及投资组合总值"
+    },
+    "authors": [
+      "Alexander Pietz <alex@1-5worlds.de>"
+    ],
+    "keywords": [
+      "stocks",
+      "shares",
+      "etf",
+      "crypto",
+      "bitcoin",
+      "depot",
+      "portfolio",
+      "finance"
+    ],
+    "platform": "Javascript/Node.js",
+    "icon": "depotcheck.png",
+    "extIcon": "https://raw.githubusercontent.com/AlPi-BRV/ioBroker.depotcheck/main/admin/depotcheck.png",
+    "readme": "https://github.com/AlPi-BRV/ioBroker.depotcheck/blob/main/README.md",
+    "loglevel": "info",
+    "mode": "daemon",
+    "type": "misc-data",
+    "compact": true,
+    "connectionType": "cloud",
+    "dataSource": "poll",
+    "enabled": true,
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
+    "tier": 3
+  },
+  "encryptedNative": [
+    "cgApiKey"
+  ],
+  "protectedNative": [
+    "cgApiKey"
+  ],
+  "native": {
+    "interval": 30,
+    "currency": "EUR",
+    "exchange": "GER",
+    "timeout": 15,
+    "cgApiKey": "",
+    "html": true,
+    "stocks": [],
+    "crypto": []
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Information",
+          "de": "Information",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": {
+          "en": "Prices received",
+          "de": "Kurse empfangen",
+          "ru": "Курсы получены",
+          "pt": "Cotações recebidas",
+          "nl": "Koersen ontvangen",
+          "fr": "Cours reçus",
+          "it": "Prezzi ricevuti",
+          "es": "Cotizaciones recibidas",
+          "pl": "Kursy odebrane",
+          "uk": "Курси отримано",
+          "zh-cn": "已收到价格"
+        },
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastUpdate",
+      "type": "state",
+      "common": {
+        "role": "value.time",
+        "name": {
+          "en": "Last successful update",
+          "de": "Letzter erfolgreicher Abruf",
+          "ru": "Последнее успешное обновление",
+          "pt": "Última atualização bem-sucedida",
+          "nl": "Laatste geslaagde update",
+          "fr": "Dernière mise à jour réussie",
+          "it": "Ultimo aggiornamento riuscito",
+          "es": "Última actualización correcta",
+          "pl": "Ostatnia udana aktualizacja",
+          "uk": "Останнє успішне оновлення",
+          "zh-cn": "上次成功更新"
+        },
+        "type": "number",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastError",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": {
+          "en": "Last error",
+          "de": "Letzter Fehler",
+          "ru": "Последняя ошибка",
+          "pt": "Último erro",
+          "nl": "Laatste fout",
+          "fr": "Dernière erreur",
+          "it": "Ultimo errore",
+          "es": "Último error",
+          "pl": "Ostatni błąd",
+          "uk": "Остання помилка",
+          "zh-cn": "上次错误"
+        },
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.refresh",
+      "type": "state",
+      "common": {
+        "role": "button",
+        "name": {
+          "en": "Update now",
+          "de": "Jetzt aktualisieren",
+          "ru": "Обновить сейчас",
+          "pt": "Atualizar agora",
+          "nl": "Nu bijwerken",
+          "fr": "Mettre à jour maintenant",
+          "it": "Aggiorna ora",
+          "es": "Actualizar ahora",
+          "pl": "Aktualizuj teraz",
+          "uk": "Оновити зараз",
+          "zh-cn": "立即更新"
+        },
+        "type": "boolean",
+        "read": false,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.symbols",
+      "type": "state",
+      "common": {
+        "role": "json",
+        "name": {
+          "en": "Found symbols (internal)",
+          "de": "Gefundene Kürzel (intern)",
+          "ru": "Найденные тикеры (внутр.)",
+          "pt": "Símbolos encontrados (interno)",
+          "nl": "Gevonden symbolen (intern)",
+          "fr": "Symboles trouvés (interne)",
+          "it": "Simboli trovati (interno)",
+          "es": "Símbolos encontrados (interno)",
+          "pl": "Znalezione symbole (wewn.)",
+          "uk": "Знайдені тікери (внутр.)",
+          "zh-cn": "已找到的代码（内部）"
+        },
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": "{}"
+      },
+      "native": {}
+    }
+  ]
+}
