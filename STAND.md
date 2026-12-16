@@ -16,6 +16,17 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Konfiguration wird erzeugt: `python3 tools/i18n_admin.py` (jsonConfig + 11 Sprachen)
 - Versionswechsel: io-package.json (version + news in 11 Sprachen), package.json, README-Changelog
 
+## Installation vom GitHub-Stand (npm 12 auf dem Pi)
+- `iobroker url …` geht nicht mehr: es macht aus jeder GitHub-Adresse `user/repo#branch`, npm 12 lehnt das ab (EALLOWGIT; Tarball-URLs: EALLOWREMOTE)
+- Stattdessen (getestet 2026-12-16):
+  ```
+  cd /opt/iobroker
+  sudo -H -u iobroker npm install https://codeload.github.com/AlPi-BRV/ioBroker.depotcheck/tar.gz/refs/heads/dev --omit=dev --allow-remote=all
+  iobroker upload depotcheck
+  iobroker add depotcheck        # nur beim ersten Mal; bei Updates stattdessen Instanz neu starten
+  ```
+- Die npm-Warnungen zu @opentelemetry (peer dependency) und „install scripts blocked“ betreffen andere, schon installierte Pakete – nicht den Adapter
+
 ## Grundsätze
 - Nur lesend, keine Anmeldung, kein Zugriff auf Bank/Broker
 - Keine zusätzlichen Abhängigkeiten: HTTP über das eingebaute `fetch` (Node.js >= 22)
