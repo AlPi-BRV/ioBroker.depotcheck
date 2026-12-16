@@ -8,8 +8,10 @@
 [![Test and Release](https://github.com/AlPi-BRV/ioBroker.depotcheck/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/AlPi-BRV/ioBroker.depotcheck/actions/workflows/test-and-release.yml)
 [![License](https://img.shields.io/github/license/AlPi-BRV/ioBroker.depotcheck)](LICENSE)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-yellow)](https://buymeacoffee.com/alpi_brv)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal)](https://paypal.me/AlPiBRV)
 
 <a href="https://buymeacoffee.com/alpi_brv"><img src="admin/coffee.png" alt="Buy me a coffee" width="200"></a>
+<a href="https://paypal.me/AlPiBRV"><img src="admin/paypal.png" alt="Coffee via PayPal" width="200"></a>
 
 Shows the prices and the value of your **shares, ETFs, funds and crypto currencies** in ioBroker – a quick look whether your depot is up or down, not a trading tool.
 

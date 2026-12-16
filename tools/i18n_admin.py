@@ -95,8 +95,11 @@ config = {
                 'cgLink': {'type': 'staticLink', 'text': 'Get a free Demo API key at CoinGecko', 'href': 'https://www.coingecko.com/en/developers/dashboard', 'newLine': True, 'button': False, **FULL},
                 'disclaimer': {'type': 'staticText', 'text': 'Only prices are read. The adapter has no access to a bank or broker account. Not an investment advice; prices may be delayed or wrong.', 'newLine': True, 'style': {'marginTop': 16, 'opacity': 0.8}, **FULL},
                 '_donate': {'type': 'staticImage', 'src': 'coffee.png', 'href': 'https://buymeacoffee.com/alpi_brv', 'newLine': True,
-                            'style': {'width': 200, 'height': 50, 'display': 'block', 'marginLeft': 'auto', 'marginTop': 16, 'marginRight': 16, 'marginBottom': 16, 'cursor': 'pointer'},
-                            **FULL},
+                            'style': {'width': 200, 'height': 50, 'display': 'block', 'marginLeft': 'auto', 'marginTop': 16, 'marginRight': 8, 'marginBottom': 16, 'cursor': 'pointer'},
+                            'xs': 12, 'sm': 6, 'md': 6, 'lg': 6, 'xl': 6},
+                '_paypal': {'type': 'staticImage', 'src': 'paypal.png', 'href': 'https://paypal.me/AlPiBRV',
+                            'style': {'width': 200, 'height': 50, 'display': 'block', 'marginLeft': 8, 'marginTop': 16, 'marginRight': 'auto', 'marginBottom': 16, 'cursor': 'pointer'},
+                            'xs': 12, 'sm': 6, 'md': 6, 'lg': 6, 'xl': 6},
             },
         },
         'tabStocks': {

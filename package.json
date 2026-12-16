@@ -60,8 +60,14 @@
   "bugs": {
     "url": "https://github.com/AlPi-BRV/ioBroker.depotcheck/issues"
   },
-  "funding": {
-    "type": "individual",
-    "url": "https://buymeacoffee.com/alpi_brv"
-  }
+  "funding": [
+    {
+      "type": "individual",
+      "url": "https://buymeacoffee.com/alpi_brv"
+    },
+    {
+      "type": "individual",
+      "url": "https://paypal.me/AlPiBRV"
+    }
+  ]
 }

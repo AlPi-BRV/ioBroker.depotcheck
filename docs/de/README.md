@@ -2,6 +2,9 @@
 
 # ioBroker.depotcheck – Anleitung
 
+<a href="https://buymeacoffee.com/alpi_brv"><img src="../../admin/coffee.png" alt="Buy me a coffee" width="200"></a>
+<a href="https://paypal.me/AlPiBRV"><img src="../../admin/paypal.png" alt="Kaffee über PayPal" width="200"></a>
+
 Zeigt Kurse und Wert deiner **Aktien, ETFs, Fonds und Kryptowährungen** in ioBroker – ein schneller Blick, ob das Depot im Plus oder Minus ist. Zum Traden ist der Adapter nicht gedacht.
 
 ## Was der Adapter kann
