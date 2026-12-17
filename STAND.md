@@ -1,6 +1,7 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
-Stand: 2026-12-16, Version 0.0.1 auf dev (Grundgerüst, noch nicht auf echtem ioBroker getestet)
+Stand: 2026-12-17, Version 0.0.2 auf dev; 0.0.1 (Stand von main, ohne PayPal) am 17.12. von Hand auf npm veröffentlicht
+Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
 Autor: Alexander Pietz <alex@1-5worlds.de>
 
@@ -40,8 +41,12 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - lib/render.js – total.json / total.html (VIS: basic – String (unescaped))
 - info.symbols – gefundene Symbole/IDs (Cache, damit die Suche nur einmal läuft; neu bei geänderter ISIN oder Börse)
 
+## npm / Trusted Publishing
+- 0.0.1 von Hand veröffentlicht (17.12., aus main 542a844); „0.0.0-stage“ in der Versionsliste ist ein Rest des Anlegens
+- Trusted Publisher angelegt am 17.12. – muss bis 19.12.2026 09:23 UTC einmal per Workflow veröffentlichen (Release v0.0.2), sonst verfällt er
+
 ## Offen / zu prüfen
-- Erster echter Test auf Alex' ioBroker: Yahoo-Suche per ISIN (auch WKN?), Kurse an Xetra, US-Aktien mit Umrechnung, CoinGecko mit/ohne Key
-  (aus der Entwicklungsumgebung waren Yahoo und CoinGecko nicht erreichbar – alles nach den bekannten API-Formaten gebaut und mit simulierten Antworten getestet)
+- Noch testen: Suche per WKN, US-Aktien mit Umrechnung, ETFs, CoinGecko mit Key
+  (aus der Entwicklungsumgebung sind Yahoo und CoinGecko nicht erreichbar – Tests dort nur mit simulierten Antworten)
 - Yahoo braucht evtl. Cookie/Crumb, falls der chart-Endpunkt künftig 401 liefert
 - Ideen: Historie (Wert pro Tag), Telegram-Meldung bei ±x %, Anzeige auf dem ESP-Display

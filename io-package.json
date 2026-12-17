@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "news": {
+      "0.0.2": {
+        "en": "PayPal button next to \"Buy me a coffee\"; HTML table: first column is called \"Name\"",
+        "de": "PayPal-Button neben „Buy me a coffee“; HTML-Tabelle: erste Spalte heißt „Name“",
+        "ru": "Кнопка PayPal рядом с «Buy me a coffee»; HTML-таблица: первый столбец называется «Название»",
+        "pt": "Botão PayPal ao lado de \"Buy me a coffee\"; tabela HTML: a primeira coluna chama-se \"Nome\"",
+        "nl": "PayPal-knop naast \"Buy me a coffee\"; HTML-tabel: eerste kolom heet \"Naam\"",
+        "fr": "Bouton PayPal à côté de « Buy me a coffee » ; tableau HTML : la première colonne s’appelle « Nom »",
+        "it": "Pulsante PayPal accanto a \"Buy me a coffee\"; tabella HTML: la prima colonna si chiama \"Nome\"",
+        "es": "Botón de PayPal junto a \"Buy me a coffee\"; tabla HTML: la primera columna se llama \"Nombre\"",
+        "pl": "Przycisk PayPal obok „Buy me a coffee”; tabela HTML: pierwsza kolumna nazywa się „Nazwa”",
+        "uk": "Кнопка PayPal поруч із «Buy me a coffee»; HTML-таблиця: перший стовпець називається «Назва»",
+        "zh-cn": "在“Buy me a coffee”旁新增 PayPal 按钮；HTML 表格：第一列名为“名称”"
+      },
       "0.0.1": {
         "en": "First version: prices of shares, ETFs and funds (by ISIN or WKN, Yahoo Finance) and crypto currencies (CoinGecko), value, change today and profit/loss per position and for the whole depot; HTML table for VIS",
         "de": "Erste Version: Kurse von Aktien, ETFs und Fonds (per ISIN oder WKN, Yahoo Finance) und Kryptowährungen (CoinGecko), Wert, Tagesveränderung und Gewinn/Verlust je Position und fürs ganze Depot; HTML-Tabelle für VIS",

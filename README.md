@@ -114,6 +114,10 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.0.2 (2026-12-17)
+- PayPal button next to "Buy me a coffee"
+- HTML table: first column is called "Name"
+
 ### 0.0.1 (2026-12-16)
 - First version: prices of shares, ETFs and funds (by ISIN or WKN, Yahoo Finance) and crypto currencies (CoinGecko), value, change today and profit/loss per position and for the whole depot; HTML table for VIS
 
