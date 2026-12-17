@@ -38,7 +38,8 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # no macOS: pure JavaScript, and the macOS runners are often not available (job cancelled → no deploy)
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: ioBroker/testing-action-adapter@v1
         with:
