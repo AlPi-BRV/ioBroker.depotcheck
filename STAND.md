@@ -1,6 +1,7 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
-Stand: 2026-12-17, Version 0.0.2 auf dev; 0.0.1 (Stand von main, ohne PayPal) am 17.12. von Hand auf npm veröffentlicht
+Stand: 2026-12-17 11:20 – Version 0.0.2 auf npm (latest, per Workflow/Trusted Publishing) und GitHub-Release v0.0.2
+main = e4b66e2 (0.0.2); dev ist weiter: CI ohne macOS, STAND.md (kommt mit dem nächsten Release nach main)
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
 Autor: Alexander Pietz <alex@1-5worlds.de>
@@ -45,6 +46,10 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - 0.0.1 von Hand veröffentlicht (17.12., aus main 542a844); „0.0.0-stage“ in der Versionsliste ist ein Rest des Anlegens
 - Trusted Publisher angelegt am 17.12. und mit Release v0.0.2 bestätigt (17.12., per Workflow mit Provenance veröffentlicht)
 - macOS-Runner bei GitHub oft ausgelastet: Job wird nach ~15 min abgebrochen → deploy übersprungen; dann im Lauf „Re-run failed jobs“
+
+## Nächste Schritte
+- Alex trägt seine echten Werte ein (bisher nur Test mit Rheinmetall + BTC; Name-Spalte bei BTC leer lassen → „Bitcoin“)
+- Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint
 
 ## Offen / zu prüfen
 - Noch testen: Suche per WKN, US-Aktien mit Umrechnung, ETFs, CoinGecko mit Key
