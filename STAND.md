@@ -43,7 +43,8 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 
 ## npm / Trusted Publishing
 - 0.0.1 von Hand veröffentlicht (17.12., aus main 542a844); „0.0.0-stage“ in der Versionsliste ist ein Rest des Anlegens
-- Trusted Publisher angelegt am 17.12. – muss bis 19.12.2026 09:23 UTC einmal per Workflow veröffentlichen (Release v0.0.2), sonst verfällt er
+- Trusted Publisher angelegt am 17.12. und mit Release v0.0.2 bestätigt (17.12., per Workflow mit Provenance veröffentlicht)
+- macOS-Runner bei GitHub oft ausgelastet: Job wird nach ~15 min abgebrochen → deploy übersprungen; dann im Lauf „Re-run failed jobs“
 
 ## Offen / zu prüfen
 - Noch testen: Suche per WKN, US-Aktien mit Umrechnung, ETFs, CoinGecko mit Key
