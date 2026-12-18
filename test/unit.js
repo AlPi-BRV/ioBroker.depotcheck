@@ -320,6 +320,21 @@ describe('lib/render', () => {
         assert.ok(rows[2]['G/V %'].includes('font-weight:600'));
     });
 
+    it('sorts positions (missing values last, groups or mixed)', () => {
+        const { sortPositions } = require('../lib/render');
+        const list = [
+            { kind: 'stock', name: 'B', value: 10, profit: null },
+            { kind: 'crypto', name: 'C', value: 50, profit: 5 },
+            { kind: 'stock', name: 'A', value: 30, profit: -3 },
+        ];
+        const names = l => l.map(p => p.name).join('');
+        assert.strictEqual(names(sortPositions(list, {})), 'BAC');
+        assert.strictEqual(names(sortPositions(list, { sort: 'value', sortDesc: true })), 'ABC');
+        assert.strictEqual(names(sortPositions(list, { sort: 'value', sortDesc: true, sortMixed: true })), 'CAB');
+        assert.strictEqual(names(sortPositions(list, { sort: 'profit', sortMixed: true })), 'ACB');
+        assert.strictEqual(names(sortPositions(list, { sort: 'name' })), 'ABC');
+    });
+
     it('builds the formatted VIS rows without HTML and without total row', () => {
         const rows = summaryVisRows(positions, totals(positions), {
             lang: 'en',

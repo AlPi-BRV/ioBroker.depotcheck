@@ -107,7 +107,7 @@ If a price cannot be read, the last known values stay and `error` shows the reas
 
 Use the widget **basic – String (unescaped)** with the object `depotcheck.0.total.html`. The table takes the font of the widget; positive values are green, negative red.
 
-For JSON table widgets there is `depotcheck.0.total.jsonVis`: the columns already have names in the language of ioBroker (Name, Type, Qty, Price, Value, Today, Profit/loss, P/L %), numbers are formatted with unit, and – if switched on in the settings – colored and right-aligned via HTML in the cells, plus a total row at the end. If your widget shows the HTML code instead of colors, switch off "Colors as HTML in the cells". In the settings tab **VIS** you choose which columns are shown and which are bold, and you can additionally get separate tables for shares (`total.jsonVisStocks`) and crypto (`total.jsonVisCrypto`), each with its own total row. `total.json` stays unchanged with the raw numbers (for scripts).
+For JSON table widgets there is `depotcheck.0.total.jsonVis`: the columns already have names in the language of ioBroker (Name, Type, Qty, Price, Value, Today, Profit/loss, P/L %), numbers are formatted with unit, and – if switched on in the settings – colored and right-aligned via HTML in the cells, plus a total row at the end. If your widget shows the HTML code instead of colors, switch off "Colors as HTML in the cells". In the settings tab **VIS** you choose which columns are shown and which are bold and how the rows are sorted (by the real numbers, not the text), and you can additionally get separate tables for shares (`total.jsonVisStocks`) and crypto (`total.jsonVisCrypto`), each with its own total row. `total.json` stays unchanged with the raw numbers (for scripts).
 
 ## Disclaimer
 
@@ -120,7 +120,7 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the new settings tab "VIS": columns to show, bold columns, colors, total row, optionally separate tables `total.jsonVisStocks` / `total.jsonVisCrypto`)
+- New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the new settings tab "VIS": columns to show, bold columns, sorting (name, value, today, profit/loss), colors, total row, optionally separate tables `total.jsonVisStocks` / `total.jsonVisCrypto`)
 - Tables: quantities and very small prices are shown shorter (display only, the data points keep all decimals)
 
 ### 0.0.2 (2026-12-17)

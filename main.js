@@ -525,6 +525,9 @@ class Depotcheck extends utils.Adapter {
             // missing keys (older configuration) = default
             columns: VIS_COLUMNS.filter(c => cfg[`visShow_${c}`] !== false),
             bold: VIS_COLUMNS.filter(c => cfg[`visBold_${c}`] ?? VIS_BOLD_DEFAULT.includes(c)),
+            sort: cfg.jsonVisSort || '',
+            sortDesc: !!cfg.jsonVisSortDesc,
+            sortMixed: !!cfg.jsonVisSortMixed,
         };
         const values = {
             ...t,
