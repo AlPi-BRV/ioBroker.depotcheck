@@ -294,11 +294,14 @@ describe('lib/render', () => {
             'Wert',
             'Heute',
             'Gewinn/Verlust',
+            'G/V %',
         ]);
         assert.strictEqual(rows[0].Name, 'MSCI &lt;World&gt;');
         assert.ok(rows[0].Wert.includes('1.000,00 €'));
         assert.ok(rows[0]['Gewinn/Verlust'].includes('#2e9e44'));
-        assert.ok(rows[0]['Gewinn/Verlust'].includes('+200,00 € (+25,00 %)'));
+        assert.ok(rows[0]['Gewinn/Verlust'].includes('+200,00 €<'));
+        assert.ok(rows[0]['G/V %'].includes('+25,00 %'));
+        assert.ok(rows[2]['G/V %'].includes('#2e9e44'));
         assert.ok(rows[1].Heute.includes('#d33a2c'));
         assert.ok(rows[1].Name.includes('⚠'));
         assert.ok(rows[2].Name.includes('Gesamt'));
@@ -314,8 +317,10 @@ describe('lib/render', () => {
         assert.strictEqual(rows.length, 2);
         assert.strictEqual(rows[0].Name, 'MSCI <World>');
         assert.strictEqual(rows[0].Value, '1,000.00 €');
-        assert.strictEqual(rows[0]['Profit/loss'], '+200.00 € (+25.00 %)');
+        assert.strictEqual(rows[0]['Profit/loss'], '+200.00 €');
+        assert.strictEqual(rows[0]['P/L %'], '+25.00 %');
         assert.strictEqual(rows[1]['Profit/loss'], '–');
+        assert.strictEqual(rows[1]['P/L %'], '–');
         assert.ok(!JSON.stringify(rows).includes('<span'));
     });
 });

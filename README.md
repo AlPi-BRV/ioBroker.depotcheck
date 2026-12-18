@@ -105,7 +105,7 @@ If a price cannot be read, the last known values stay and `error` shows the reas
 
 Use the widget **basic – String (unescaped)** with the object `depotcheck.0.total.html`. The table takes the font of the widget; positive values are green, negative red.
 
-For JSON table widgets there is `depotcheck.0.total.jsonVis`: the columns already have names in the language of ioBroker (Name, Type, Qty, Price, Value, Today, Profit/loss), numbers are formatted with unit, and – if switched on in the settings – colored and right-aligned via HTML in the cells, plus a total row at the end. If your widget shows the HTML code instead of colors, switch off "Colors as HTML in the cells". `total.json` stays unchanged with the raw numbers (for scripts).
+For JSON table widgets there is `depotcheck.0.total.jsonVis`: the columns already have names in the language of ioBroker (Name, Type, Qty, Price, Value, Today, Profit/loss, P/L %), numbers are formatted with unit, and – if switched on in the settings – colored and right-aligned via HTML in the cells, plus a total row at the end. If your widget shows the HTML code instead of colors, switch off "Colors as HTML in the cells". `total.json` stays unchanged with the raw numbers (for scripts).
 
 ## Disclaimer
 
@@ -118,7 +118,7 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- New data point `total.jsonVis`: JSON table for VIS with column names, formatted numbers, colors and total row (options in the settings)
+- New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the settings)
 - Tables: quantities and very small prices are shown shorter (display only, the data points keep all decimals)
 
 ### 0.0.2 (2026-12-17)
