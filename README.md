@@ -119,6 +119,7 @@ This adapter only shows prices from public sources. They can be delayed, incompl
 -->
 ### **WORK IN PROGRESS**
 - New data point `total.jsonVis`: JSON table for VIS with column names, formatted numbers, colors and total row (options in the settings)
+- Tables: quantities and very small prices are shown shorter (display only, the data points keep all decimals)
 
 ### 0.0.2 (2026-12-17)
 - PayPal button next to "Buy me a coffee"

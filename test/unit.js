@@ -261,6 +261,21 @@ describe('lib/render', () => {
         assert.ok(html.includes('⚠'));
     });
 
+    it('shortens quantities and small prices only for display', () => {
+        const { fmt, qtyDigits, priceDigits } = require('../lib/render');
+        const q = v => fmt(v, 'de', { min: 0, max: qtyDigits(v) });
+        const pr = v => fmt(v, 'de', { min: priceDigits(v), max: priceDigits(v) });
+        assert.strictEqual(q(3378378.37837837), '3.378.378');
+        assert.strictEqual(q(1816.07684536), '1.816');
+        assert.strictEqual(q(317.063387), '317,0634');
+        assert.strictEqual(q(0.04090889), '0,04090889');
+        assert.strictEqual(q(14), '14');
+        assert.strictEqual(pr(41770), '41.770,00');
+        assert.strictEqual(pr(0.708248), '0,7082');
+        assert.strictEqual(pr(0.0035123), '0,003512');
+        assert.strictEqual(pr(0.0000035123), '0,000003512');
+    });
+
     it('builds the JSON rows', () => {
         const rows = summaryRows(positions);
         assert.strictEqual(rows.length, 2);
