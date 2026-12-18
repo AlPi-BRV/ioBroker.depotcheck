@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "news": {
+      "0.0.3": {
+        "en": "Formatted JSON table for VIS (total.jsonVis) with column names, units, colors and total row; settings tab VIS: columns to show and bold, sorting, separate tables for shares and crypto; shorter quantities and small prices in the tables",
+        "de": "Formatierte JSON-Tabelle für VIS (total.jsonVis) mit Spaltennamen, Einheiten, Farben und Summenzeile; Reiter VIS: Spalten anzeigen und fett, Sortierung, getrennte Tabellen für Aktien und Krypto; kürzere Stückzahlen und Kleinstkurse in den Tabellen",
+        "ru": "Форматированная JSON-таблица для VIS (total.jsonVis) с названиями столбцов, единицами, цветами и итоговой строкой; вкладка VIS: показ и жирный шрифт столбцов, сортировка, отдельные таблицы для акций и крипто; более короткие количества и мелкие курсы в таблицах",
+        "pt": "Tabela JSON formatada para VIS (total.jsonVis) com nomes de colunas, unidades, cores e linha de total; separador VIS: colunas visíveis e em negrito, ordenação, tabelas separadas para ações e cripto; quantidades e cotações pequenas mais curtas nas tabelas",
+        "nl": "Opgemaakte JSON-tabel voor VIS (total.jsonVis) met kolomnamen, eenheden, kleuren en totaalregel; tabblad VIS: kolommen tonen en vet, sortering, aparte tabellen voor aandelen en crypto; kortere aantallen en kleine koersen in de tabellen",
+        "fr": "Tableau JSON formaté pour VIS (total.jsonVis) avec noms de colonnes, unités, couleurs et ligne de total ; onglet VIS : colonnes affichées et en gras, tri, tableaux séparés pour actions et crypto ; quantités et petits cours plus courts dans les tableaux",
+        "it": "Tabella JSON formattata per VIS (total.jsonVis) con nomi delle colonne, unità, colori e riga del totale; scheda VIS: colonne visibili e in grassetto, ordinamento, tabelle separate per azioni e cripto; quantità e prezzi piccoli più brevi nelle tabelle",
+        "es": "Tabla JSON con formato para VIS (total.jsonVis) con nombres de columna, unidades, colores y fila de total; pestaña VIS: columnas visibles y en negrita, ordenación, tablas separadas para acciones y cripto; cantidades y cotizaciones pequeñas más cortas en las tablas",
+        "pl": "Sformatowana tabela JSON dla VIS (total.jsonVis) z nazwami kolumn, jednostkami, kolorami i wierszem sumy; zakładka VIS: widoczne i pogrubione kolumny, sortowanie, osobne tabele dla akcji i krypto; krótsze ilości i małe kursy w tabelach",
+        "uk": "Відформатована JSON-таблиця для VIS (total.jsonVis) з назвами стовпців, одиницями, кольорами та рядком підсумку; вкладка VIS: показ і жирний шрифт стовпців, сортування, окремі таблиці для акцій і крипто; коротші кількості та дрібні курси в таблицях",
+        "zh-cn": "为 VIS 提供格式化 JSON 表格（total.jsonVis），含列名、单位、颜色和合计行；VIS 选项卡：显示/加粗列、排序、股票和加密货币分表；表格中数量和小额价格显示更简短"
+      },
       "0.0.2": {
         "en": "PayPal button next to \"Buy me a coffee\"; HTML table: first column is called \"Name\"",
         "de": "PayPal-Button neben „Buy me a coffee“; HTML-Tabelle: erste Spalte heißt „Name“",
