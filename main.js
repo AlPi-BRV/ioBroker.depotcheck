@@ -15,7 +15,7 @@ const { CoinGecko } = require('./lib/coingecko');
 const { RateLimitError } = require('./lib/http');
 const { position, totals, roundPrice, parseNumber, isIsin } = require('./lib/portfolio');
 const { POSITION_STATES, TOTAL_STATES, TOP, common, CURRENCY_SIGN } = require('./lib/datapoints');
-const { summaryRows, summaryHtml } = require('./lib/render');
+const { summaryRows, summaryVisRows, summaryHtml } = require('./lib/render');
 
 const INTERVALS = [10, 20, 30, 60]; // minutes
 const REFRESH_PAUSE = 60 * 1000; // manual refresh at most once per minute
@@ -515,17 +515,29 @@ class Depotcheck extends utils.Adapter {
         }
         const all = [...stocks, ...coins];
         const t = totals(all);
+        const unit = CURRENCY_SIGN[this.currency] || this.currency;
         const values = {
             ...t,
             stocksValue: totals(stocks).value,
             cryptoValue: totals(coins).value,
             json: JSON.stringify(summaryRows(all)),
+            jsonVis:
+                this.config.jsonVis === false
+                    ? '[]'
+                    : JSON.stringify(
+                          summaryVisRows(all, t, {
+                              lang: this.language,
+                              unit,
+                              colors: this.config.jsonVisColors !== false,
+                              totalRow: this.config.jsonVisTotal !== false,
+                          }),
+                      ),
             html:
                 this.config.html === false
                     ? ''
                     : summaryHtml(all, t, {
                           lang: this.language,
-                          unit: CURRENCY_SIGN[this.currency] || this.currency,
+                          unit,
                           time: Date.now(),
                       }),
         };

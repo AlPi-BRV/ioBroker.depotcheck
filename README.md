@@ -90,7 +90,8 @@ depotcheck.0
 │   ├── value, change, changePercent
 │   ├── cost, profit, profitPercent   only positions with purchase price
 │   ├── stocksValue, cryptoValue
-│   ├── json               table of all positions as JSON
+│   ├── json               table of all positions as JSON (raw numbers)
+│   ├── jsonVis            table as JSON, formatted for VIS
 │   └── html               ready-made table for VIS
 └── info
     ├── connection, lastUpdate, lastError
@@ -104,6 +105,8 @@ If a price cannot be read, the last known values stay and `error` shows the reas
 
 Use the widget **basic – String (unescaped)** with the object `depotcheck.0.total.html`. The table takes the font of the widget; positive values are green, negative red.
 
+For JSON table widgets there is `depotcheck.0.total.jsonVis`: the columns already have names in the language of ioBroker (Name, Type, Qty, Price, Value, Today, Profit/loss), numbers are formatted with unit, and – if switched on in the settings – colored and right-aligned via HTML in the cells, plus a total row at the end. If your widget shows the HTML code instead of colors, switch off "Colors as HTML in the cells". `total.json` stays unchanged with the raw numbers (for scripts).
+
 ## Disclaimer
 
 This adapter only shows prices from public sources. They can be delayed, incomplete or wrong. It is **not an investment advice**.
@@ -114,6 +117,9 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- New data point `total.jsonVis`: JSON table for VIS with column names, formatted numbers, colors and total row (options in the settings)
+
 ### 0.0.2 (2026-12-17)
 - PayPal button next to "Buy me a coffee"
 - HTML table: first column is called "Name"

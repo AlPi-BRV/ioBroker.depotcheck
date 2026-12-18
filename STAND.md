@@ -39,7 +39,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - lib/coingecko.js – Kürzel → id über /search (bester Marktkapitalisierungs-Rang), Kurse über /simple/price inkl. 24h-Änderung; Demo-Key im Header x-cg-demo-api-key
 - lib/portfolio.js – Wert, Tagesänderung, Gewinn/Verlust, Summen, Zahlen mit Komma, ISIN-Prüfziffer
 - lib/datapoints.js – Datenpunkte mit Namen in 11 Sprachen; Einheit = Depotwährung
-- lib/render.js – total.json / total.html (VIS: basic – String (unescaped))
+- lib/render.js – total.json (reine Zahlen) / total.jsonVis (fertig formatiert: Spaltennamen in Adaptersprache, Zahlen mit Einheit, optional Farben als HTML in den Zellen und Summenzeile; Optionen jsonVis, jsonVisColors, jsonVisTotal) / total.html (VIS: basic – String (unescaped))
 - info.symbols – gefundene Symbole/IDs (Cache, damit die Suche nur einmal läuft; neu bei geänderter ISIN oder Börse)
 
 ## npm / Trusted Publishing
@@ -52,6 +52,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint
 
 ## Offen / zu prüfen
+- 18.12.: total.jsonVis auf dev – Alex testet im VIS-1-JSON-Tabellen-Widget (zeigt es HTML in Zellen? sonst Option „Farben als HTML“ aus)
 - Noch testen: Suche per WKN, US-Aktien mit Umrechnung, ETFs, CoinGecko mit Key
   (aus der Entwicklungsumgebung sind Yahoo und CoinGecko nicht erreichbar – Tests dort nur mit simulierten Antworten)
 - Yahoo braucht evtl. Cookie/Crumb, falls der chart-Endpunkt künftig 401 liefert

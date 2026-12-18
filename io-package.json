@@ -112,6 +112,9 @@
     "timeout": 15,
     "cgApiKey": "",
     "html": true,
+    "jsonVis": true,
+    "jsonVisColors": true,
+    "jsonVisTotal": true,
     "stocks": [],
     "crypto": []
   },

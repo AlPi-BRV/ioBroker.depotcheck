@@ -5,7 +5,7 @@ const { describe, it } = require('mocha');
 const { Yahoo, pickQuote, parseChart } = require('../lib/yahoo');
 const { CoinGecko, pickCoin } = require('../lib/coingecko');
 const { position, totals, parseNumber, isIsin, roundPrice } = require('../lib/portfolio');
-const { summaryHtml, summaryRows } = require('../lib/render');
+const { summaryHtml, summaryRows, summaryVisRows } = require('../lib/render');
 const { POSITION_STATES, TOTAL_STATES, LANGS } = require('../lib/datapoints');
 const { RateLimitError } = require('../lib/http');
 
@@ -266,6 +266,42 @@ describe('lib/render', () => {
         assert.strictEqual(rows.length, 2);
         assert.strictEqual(rows[0].profit, 200);
         assert.strictEqual(rows[1].error, 'old price');
+    });
+
+    it('builds the formatted VIS rows (German, colors, total row)', () => {
+        const rows = summaryVisRows(positions, totals(positions), { lang: 'de', unit: '€' });
+        assert.strictEqual(rows.length, 3);
+        assert.deepStrictEqual(Object.keys(rows[0]), [
+            'Name',
+            'Art',
+            'Stück',
+            'Kurs',
+            'Wert',
+            'Heute',
+            'Gewinn/Verlust',
+        ]);
+        assert.strictEqual(rows[0].Name, 'MSCI &lt;World&gt;');
+        assert.ok(rows[0].Wert.includes('1.000,00 €'));
+        assert.ok(rows[0]['Gewinn/Verlust'].includes('#2e9e44'));
+        assert.ok(rows[0]['Gewinn/Verlust'].includes('+200,00 € (+25,00 %)'));
+        assert.ok(rows[1].Heute.includes('#d33a2c'));
+        assert.ok(rows[1].Name.includes('⚠'));
+        assert.ok(rows[2].Name.includes('Gesamt'));
+    });
+
+    it('builds the formatted VIS rows without HTML and without total row', () => {
+        const rows = summaryVisRows(positions, totals(positions), {
+            lang: 'en',
+            unit: '€',
+            colors: false,
+            totalRow: false,
+        });
+        assert.strictEqual(rows.length, 2);
+        assert.strictEqual(rows[0].Name, 'MSCI <World>');
+        assert.strictEqual(rows[0].Value, '1,000.00 €');
+        assert.strictEqual(rows[0]['Profit/loss'], '+200.00 € (+25.00 %)');
+        assert.strictEqual(rows[1]['Profit/loss'], '–');
+        assert.ok(!JSON.stringify(rows).includes('<span'));
     });
 });
 

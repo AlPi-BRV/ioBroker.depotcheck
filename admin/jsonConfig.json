@@ -156,6 +156,38 @@
           "lg": 8,
           "xl": 8
         },
+        "jsonVis": {
+          "type": "checkbox",
+          "label": "Create formatted JSON table for VIS (total.jsonVis)",
+          "help": "Column names, numbers with unit and colors already done – for JSON table widgets",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "jsonVisColors": {
+          "type": "checkbox",
+          "label": "Colors as HTML in the cells",
+          "help": "Switch off if your widget shows the HTML code instead of colors",
+          "hidden": "data.jsonVis === false",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "jsonVisTotal": {
+          "type": "checkbox",
+          "label": "Total row at the end",
+          "hidden": "data.jsonVis === false",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
         "hdrCg": {
           "type": "header",
           "text": "CoinGecko (crypto prices)",
