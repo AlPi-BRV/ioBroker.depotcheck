@@ -15,7 +15,7 @@ const { CoinGecko } = require('./lib/coingecko');
 const { RateLimitError } = require('./lib/http');
 const { position, totals, roundPrice, parseNumber, isIsin } = require('./lib/portfolio');
 const { POSITION_STATES, TOTAL_STATES, TOP, common, CURRENCY_SIGN } = require('./lib/datapoints');
-const { summaryRows, summaryVisRows, summaryHtml } = require('./lib/render');
+const { VIS_COLUMNS, VIS_BOLD_DEFAULT, summaryRows, summaryVisRows, summaryHtml } = require('./lib/render');
 
 const INTERVALS = [10, 20, 30, 60]; // minutes
 const REFRESH_PAUSE = 60 * 1000; // manual refresh at most once per minute
@@ -516,22 +516,30 @@ class Depotcheck extends utils.Adapter {
         const all = [...stocks, ...coins];
         const t = totals(all);
         const unit = CURRENCY_SIGN[this.currency] || this.currency;
+        const cfg = this.config;
+        const vis = {
+            lang: this.language,
+            unit,
+            colors: cfg.jsonVisColors !== false,
+            totalRow: cfg.jsonVisTotal !== false,
+            // missing keys (older configuration) = default
+            columns: VIS_COLUMNS.filter(c => cfg[`visShow_${c}`] !== false),
+            bold: VIS_COLUMNS.filter(c => cfg[`visBold_${c}`] ?? VIS_BOLD_DEFAULT.includes(c)),
+        };
         const values = {
             ...t,
             stocksValue: totals(stocks).value,
             cryptoValue: totals(coins).value,
             json: JSON.stringify(summaryRows(all)),
-            jsonVis:
-                this.config.jsonVis === false
+            jsonVis: this.config.jsonVis === false ? '[]' : JSON.stringify(summaryVisRows(all, t, vis)),
+            jsonVisStocks:
+                this.config.jsonVis === false || !this.config.jsonVisSplit
                     ? '[]'
-                    : JSON.stringify(
-                          summaryVisRows(all, t, {
-                              lang: this.language,
-                              unit,
-                              colors: this.config.jsonVisColors !== false,
-                              totalRow: this.config.jsonVisTotal !== false,
-                          }),
-                      ),
+                    : JSON.stringify(summaryVisRows(stocks, totals(stocks), vis)),
+            jsonVisCrypto:
+                this.config.jsonVis === false || !this.config.jsonVisSplit
+                    ? '[]'
+                    : JSON.stringify(summaryVisRows(coins, totals(coins), vis)),
             html:
                 this.config.html === false
                     ? ''

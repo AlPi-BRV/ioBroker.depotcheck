@@ -307,6 +307,19 @@ describe('lib/render', () => {
         assert.ok(rows[2].Name.includes('Gesamt'));
     });
 
+    it('formatted VIS rows: chosen columns and bold', () => {
+        const rows = summaryVisRows(positions, totals(positions), {
+            lang: 'de',
+            unit: '€',
+            columns: ['name', 'value', 'profitPercent'],
+            bold: ['value'],
+        });
+        assert.deepStrictEqual(Object.keys(rows[0]), ['Name', 'Wert', 'G/V %']);
+        assert.ok(rows[0].Wert.includes('font-weight:600'));
+        assert.ok(!rows[0]['G/V %'].includes('font-weight'));
+        assert.ok(rows[2]['G/V %'].includes('font-weight:600'));
+    });
+
     it('builds the formatted VIS rows without HTML and without total row', () => {
         const rows = summaryVisRows(positions, totals(positions), {
             lang: 'en',

@@ -147,47 +147,6 @@
           "max": 120,
           "newLine": true
         },
-        "html": {
-          "type": "checkbox",
-          "label": "Create HTML table for VIS (total.html)",
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 8,
-          "xl": 8
-        },
-        "jsonVis": {
-          "type": "checkbox",
-          "label": "Create formatted JSON table for VIS (total.jsonVis)",
-          "help": "Column names, numbers with unit and colors already done – for JSON table widgets",
-          "newLine": true,
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 4,
-          "xl": 4
-        },
-        "jsonVisColors": {
-          "type": "checkbox",
-          "label": "Colors as HTML in the cells",
-          "help": "Switch off if your widget shows the HTML code instead of colors",
-          "hidden": "data.jsonVis === false",
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 4,
-          "xl": 4
-        },
-        "jsonVisTotal": {
-          "type": "checkbox",
-          "label": "Total row at the end",
-          "hidden": "data.jsonVis === false",
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 4,
-          "xl": 4
-        },
         "hdrCg": {
           "type": "header",
           "text": "CoinGecko (crypto prices)",
@@ -416,6 +375,384 @@
               "width": "20%"
             }
           ]
+        }
+      }
+    },
+    "tabVis": {
+      "type": "panel",
+      "label": "VIS",
+      "items": {
+        "hdrHtml": {
+          "type": "header",
+          "text": "HTML table",
+          "size": 3
+        },
+        "html": {
+          "type": "checkbox",
+          "label": "Create HTML table for VIS (total.html)",
+          "default": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "hdrJson": {
+          "type": "header",
+          "text": "Formatted JSON table",
+          "size": 3
+        },
+        "jsonVis": {
+          "type": "checkbox",
+          "label": "Create formatted JSON table for VIS (total.jsonVis)",
+          "help": "Column names, numbers with unit and colors already done – for JSON table widgets",
+          "default": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "jsonVisSplit": {
+          "type": "checkbox",
+          "label": "Additionally separate tables for shares and crypto",
+          "help": "total.jsonVisStocks and total.jsonVisCrypto, each with its own total row",
+          "default": false,
+          "hidden": "data.jsonVis === false",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "jsonVisColors": {
+          "type": "checkbox",
+          "label": "Colors as HTML in the cells",
+          "help": "Switch off if your widget shows the HTML code instead of colors",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "jsonVisTotal": {
+          "type": "checkbox",
+          "label": "Total row at the end",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "hdrCols": {
+          "type": "header",
+          "text": "Columns",
+          "size": 4,
+          "hidden": "data.jsonVis === false"
+        },
+        "hintCols": {
+          "type": "staticText",
+          "text": "Bold needs \"Colors as HTML in the cells\".",
+          "hidden": "data.jsonVis === false",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "visLabel_name": {
+          "type": "staticText",
+          "text": "Name",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_name": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_name": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || data.visShow_name === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_kind": {
+          "type": "staticText",
+          "text": "Type",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_kind": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_kind": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || data.visShow_kind === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_qty": {
+          "type": "staticText",
+          "text": "Quantity",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_qty": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_qty": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || data.visShow_qty === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_price": {
+          "type": "staticText",
+          "text": "Price",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_price": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_price": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || data.visShow_price === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_value": {
+          "type": "staticText",
+          "text": "Value",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_value": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_value": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || data.visShow_value === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_day": {
+          "type": "staticText",
+          "text": "Today",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_day": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_day": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || data.visShow_day === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_profit": {
+          "type": "staticText",
+          "text": "Profit/loss",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_profit": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_profit": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": true,
+          "hidden": "data.jsonVis === false || data.visShow_profit === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visLabel_profitPercent": {
+          "type": "staticText",
+          "text": "Profit/loss in %",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_profitPercent": {
+          "type": "checkbox",
+          "label": "show",
+          "default": true,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_profitPercent": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": true,
+          "hidden": "data.jsonVis === false || data.visShow_profitPercent === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
         }
       }
     }

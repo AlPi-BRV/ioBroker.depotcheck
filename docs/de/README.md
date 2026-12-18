@@ -80,6 +80,8 @@ depotcheck.0
 │   ├── stocksValue, cryptoValue
 │   ├── json               Tabelle aller Positionen als JSON (reine Zahlen)
 │   ├── jsonVis            Tabelle als JSON, formatiert für VIS
+│   ├── jsonVisStocks      dasselbe, nur Aktien & ETFs (Option)
+│   ├── jsonVisCrypto      dasselbe, nur Krypto (Option)
 │   └── html               fertige Tabelle für VIS
 └── info
     ├── connection, lastUpdate, lastError
@@ -93,7 +95,7 @@ Kann ein Kurs nicht gelesen werden, bleiben die letzten Werte stehen und `error`
 
 Widget **basic – String (unescaped)** mit dem Objekt `depotcheck.0.total.html`. Die Tabelle übernimmt die Schrift des Widgets; Plus ist grün, Minus rot.
 
-Für JSON-Tabellen-Widgets gibt es `depotcheck.0.total.jsonVis`: Die Spalten heißen schon richtig (Name, Art, Stück, Kurs, Wert, Heute, Gewinn/Verlust, G/V %), die Zahlen sind mit Einheit formatiert und – wenn in den Einstellungen eingeschaltet – per HTML in den Zellen eingefärbt und rechtsbündig, am Ende steht eine Summenzeile. Zeigt dein Widget den HTML-Code statt Farben, schalte „Farben als HTML in den Zellen“ aus. `total.json` bleibt unverändert mit den reinen Zahlen (für Skripte).
+Für JSON-Tabellen-Widgets gibt es `depotcheck.0.total.jsonVis`: Die Spalten heißen schon richtig (Name, Art, Stück, Kurs, Wert, Heute, Gewinn/Verlust, G/V %), die Zahlen sind mit Einheit formatiert und – wenn in den Einstellungen eingeschaltet – per HTML in den Zellen eingefärbt und rechtsbündig, am Ende steht eine Summenzeile. Zeigt dein Widget den HTML-Code statt Farben, schalte „Farben als HTML in den Zellen“ aus. Im Reiter **VIS** der Einstellungen legst du fest, welche Spalten erscheinen und welche fett sind, und kannst zusätzlich getrennte Tabellen für Aktien (`total.jsonVisStocks`) und Krypto (`total.jsonVisCrypto`) mit eigener Summenzeile erzeugen lassen. `total.json` bleibt unverändert mit den reinen Zahlen (für Skripte).
 
 ## Hinweis
 

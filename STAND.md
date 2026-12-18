@@ -52,8 +52,9 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint
 
 ## Offen / zu prüfen
+- 18.12.: Admin-Reiter VIS (Spalten anzeigen/fett je Spalte, Farben, Summenzeile, getrennte Tabellen jsonVisStocks/jsonVisCrypto); Spalte G/V % eigenständig; Anzeige kürzt Stückzahlen/Kleinstkurse
 - 18.12.: total.jsonVis auf dev – Alex testet im VIS-1-JSON-Tabellen-Widget (zeigt es HTML in Zellen? sonst Option „Farben als HTML“ aus)
 - Noch testen: Suche per WKN, US-Aktien mit Umrechnung, ETFs, CoinGecko mit Key
   (aus der Entwicklungsumgebung sind Yahoo und CoinGecko nicht erreichbar – Tests dort nur mit simulierten Antworten)
 - Yahoo braucht evtl. Cookie/Crumb, falls der chart-Endpunkt künftig 401 liefert
-- Ideen: Historie (Wert pro Tag), Telegram-Meldung bei ±x %, Anzeige auf dem ESP-Display
+- Ideen: realisierte Gewinne je Position (Teilverkäufe), Historie (Wert pro Tag), Telegram-Meldung bei ±x %, Anzeige auf dem ESP-Display
