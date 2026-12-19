@@ -1,6 +1,6 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
-Stand: 2026-12-18, Version 0.0.3 auf main und dev (CI grün) – wartet auf Release v0.0.3 durch Alex; 0.0.2 auf npm
+Stand: 2026-12-19, Version 0.0.3 auf main und dev (CI grün); npm noch 0.0.2 – Release v0.0.3 (18.12.) hat KEINEN Workflow ausgelöst, siehe unten
 main = e4b66e2 (0.0.2); dev ist weiter: CI ohne macOS, STAND.md (kommt mit dem nächsten Release nach main)
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
@@ -43,6 +43,8 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - info.symbols – gefundene Symbole/IDs (Cache, damit die Suche nur einmal läuft; neu bei geänderter ISIN oder Börse)
 
 ## npm / Trusted Publishing
+- WICHTIG: Der Commit, auf den das Release-Tag zeigt, darf NICHT „[skip ci]“ in der Nachricht haben – sonst startet GitHub den Workflow für das Tag gar nicht. Genau das ist bei v0.0.3 passiert (Tag auf 4dd1538 „STAND.md … [skip ci]“) → Release v0.0.3 + Tag löschen und neu anlegen, Target main (Commit ohne [skip ci])
+- Daher: STAND.md-Commits auf main nur ohne [skip ci], oder STAND.md-Änderungen erst nach dem Release
 - 0.0.1 von Hand veröffentlicht (17.12., aus main 542a844); „0.0.0-stage“ in der Versionsliste ist ein Rest des Anlegens
 - Trusted Publisher angelegt am 17.12. und mit Release v0.0.2 bestätigt (17.12., per Workflow mit Provenance veröffentlicht)
 - macOS-Runner bei GitHub oft ausgelastet: Job wird nach ~15 min abgebrochen → deploy übersprungen; dann im Lauf „Re-run failed jobs“
@@ -52,6 +54,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint
 
 ## Offen / zu prüfen
+- 19.12.: v0.0.3 neu veröffentlichen (siehe npm / Trusted Publishing)
 - Plan (18.12.): 0.0.3 im Alltag testen; Funde sammeln → daraus 0.1.0 machen und den Adapter im ioBroker-Forum vorstellen
 - 18.12.: Admin-Reiter VIS (Spalten anzeigen/fett je Spalte, Farben, Summenzeile, getrennte Tabellen jsonVisStocks/jsonVisCrypto, Sortierung nach Name/Wert/Heute/G/V/G/V % auf- oder absteigend, optional Aktien+Krypto gemischt); Verkäufe/realisierte Gewinne bewusst NICHT im Adapter (Alex' Wunsch); Spalte G/V % eigenständig; Anzeige kürzt Stückzahlen/Kleinstkurse
 - 18.12.: total.jsonVis auf dev – Alex testet im VIS-1-JSON-Tabellen-Widget (zeigt es HTML in Zellen? sonst Option „Farben als HTML“ aus)
