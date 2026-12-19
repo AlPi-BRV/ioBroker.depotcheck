@@ -91,6 +91,8 @@ depotcheck.0
 │   ├── cost, profit, profitPercent   only positions with purchase price
 │   ├── stocksValue, cryptoValue
 │   ├── json               table of all positions as JSON (raw numbers)
+│   ├── stocksChange       shares & ETFs: change today (currency), stocksChangePercent in %
+│   ├── cryptoChange       crypto: change in 24 h (currency), cryptoChangePercent in %
 │   ├── jsonVis            table as JSON, formatted for VIS
 │   ├── jsonVisStocks      same, shares & ETFs only (option)
 │   ├── jsonVisCrypto      same, crypto only (option)
@@ -119,6 +121,11 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- New data points total.stocksChange / stocksChangePercent / cryptoChange / cryptoChangePercent (change today per group)
+- Formatted table: optional column "Today" as amount (e.g. "Heute €"), so the total row shows the day change in € next to %
+- Debug line with the size of the tables
+
 ### 0.0.3 (2026-12-18)
 - New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the new settings tab "VIS": columns to show, bold columns, sorting (name, value, today, profit/loss), colors, total row, optionally separate tables `total.jsonVisStocks` / `total.jsonVisCrypto`)
 - Tables: quantities and very small prices are shown shorter (display only, the data points keep all decimals)

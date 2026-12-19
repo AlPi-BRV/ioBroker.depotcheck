@@ -15,7 +15,14 @@ const { CoinGecko } = require('./lib/coingecko');
 const { RateLimitError } = require('./lib/http');
 const { position, totals, roundPrice, parseNumber, isIsin } = require('./lib/portfolio');
 const { POSITION_STATES, TOTAL_STATES, TOP, common, CURRENCY_SIGN } = require('./lib/datapoints');
-const { VIS_COLUMNS, VIS_BOLD_DEFAULT, summaryRows, summaryVisRows, summaryHtml } = require('./lib/render');
+const {
+    VIS_COLUMNS,
+    VIS_HIDDEN_DEFAULT,
+    VIS_BOLD_DEFAULT,
+    summaryRows,
+    summaryVisRows,
+    summaryHtml,
+} = require('./lib/render');
 
 const INTERVALS = [10, 20, 30, 60]; // minutes
 const REFRESH_PAUSE = 60 * 1000; // manual refresh at most once per minute
@@ -515,6 +522,8 @@ class Depotcheck extends utils.Adapter {
         }
         const all = [...stocks, ...coins];
         const t = totals(all);
+        const ts = totals(stocks);
+        const tc = totals(coins);
         const unit = CURRENCY_SIGN[this.currency] || this.currency;
         const cfg = this.config;
         const vis = {
@@ -523,7 +532,7 @@ class Depotcheck extends utils.Adapter {
             colors: cfg.jsonVisColors !== false,
             totalRow: cfg.jsonVisTotal !== false,
             // missing keys (older configuration) = default
-            columns: VIS_COLUMNS.filter(c => cfg[`visShow_${c}`] !== false),
+            columns: VIS_COLUMNS.filter(c => cfg[`visShow_${c}`] ?? !VIS_HIDDEN_DEFAULT.includes(c)),
             bold: VIS_COLUMNS.filter(c => cfg[`visBold_${c}`] ?? VIS_BOLD_DEFAULT.includes(c)),
             sort: cfg.jsonVisSort || '',
             sortDesc: !!cfg.jsonVisSortDesc,
@@ -531,18 +540,22 @@ class Depotcheck extends utils.Adapter {
         };
         const values = {
             ...t,
-            stocksValue: totals(stocks).value,
-            cryptoValue: totals(coins).value,
+            stocksValue: ts.value,
+            stocksChange: ts.change,
+            stocksChangePercent: ts.changePercent,
+            cryptoValue: tc.value,
+            cryptoChange: tc.change,
+            cryptoChangePercent: tc.changePercent,
             json: JSON.stringify(summaryRows(all)),
             jsonVis: this.config.jsonVis === false ? '[]' : JSON.stringify(summaryVisRows(all, t, vis)),
             jsonVisStocks:
                 this.config.jsonVis === false || !this.config.jsonVisSplit
                     ? '[]'
-                    : JSON.stringify(summaryVisRows(stocks, totals(stocks), vis)),
+                    : JSON.stringify(summaryVisRows(stocks, ts, vis)),
             jsonVisCrypto:
                 this.config.jsonVis === false || !this.config.jsonVisSplit
                     ? '[]'
-                    : JSON.stringify(summaryVisRows(coins, totals(coins), vis)),
+                    : JSON.stringify(summaryVisRows(coins, tc, vis)),
             html:
                 this.config.html === false
                     ? ''

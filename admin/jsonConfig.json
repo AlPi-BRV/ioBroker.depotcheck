@@ -707,6 +707,42 @@
           "lg": 2,
           "xl": 2
         },
+        "visLabel_dayValue": {
+          "type": "staticText",
+          "text": "Today (amount)",
+          "newLine": true,
+          "hidden": "data.jsonVis === false",
+          "style": {
+            "paddingTop": 12
+          },
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visShow_dayValue": {
+          "type": "checkbox",
+          "label": "show",
+          "default": false,
+          "hidden": "data.jsonVis === false",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "visBold_dayValue": {
+          "type": "checkbox",
+          "label": "bold",
+          "default": false,
+          "hidden": "data.jsonVis === false || !data.visShow_dayValue",
+          "xs": 4,
+          "sm": 4,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
         "visLabel_day": {
           "type": "staticText",
           "text": "Today",

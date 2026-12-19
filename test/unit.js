@@ -335,6 +335,24 @@ describe('lib/render', () => {
         assert.strictEqual(names(sortPositions(list, { sort: 'name' })), 'ABC');
     });
 
+    it('optional column Today (amount) and its total', () => {
+        const rows = summaryVisRows(positions, totals(positions), {
+            lang: 'de',
+            unit: '€',
+            colors: false,
+            columns: ['name', 'dayValue', 'day'],
+        });
+        assert.deepStrictEqual(Object.keys(rows[0]), ['Name', 'Heute €', 'Heute']);
+        assert.strictEqual(rows[0]['Heute €'], '+10,00 €');
+        assert.strictEqual(rows[1]['Heute €'], '-500,00 €');
+        assert.strictEqual(rows[2]['Heute €'], '-490,00 €');
+        assert.ok(
+            !Object.keys(summaryVisRows(positions, totals(positions), { lang: 'de', unit: '€' })[0]).includes(
+                'Heute €',
+            ),
+        );
+    });
+
     it('builds the formatted VIS rows without HTML and without total row', () => {
         const rows = summaryVisRows(positions, totals(positions), {
             lang: 'en',

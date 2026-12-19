@@ -142,6 +142,8 @@
     "visBold_price": false,
     "visShow_value": true,
     "visBold_value": false,
+    "visShow_dayValue": false,
+    "visBold_dayValue": false,
     "visShow_day": true,
     "visBold_day": false,
     "visShow_profit": true,

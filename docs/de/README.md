@@ -79,6 +79,8 @@ depotcheck.0
 │   ├── cost, profit, profitPercent   nur Positionen mit Kaufkurs
 │   ├── stocksValue, cryptoValue
 │   ├── json               Tabelle aller Positionen als JSON (reine Zahlen)
+│   ├── stocksChange       Aktien & ETFs: Wertänderung heute (Währung), stocksChangePercent in %
+│   ├── cryptoChange       Krypto: Wertänderung 24 h (Währung), cryptoChangePercent in %
 │   ├── jsonVis            Tabelle als JSON, formatiert für VIS
 │   ├── jsonVisStocks      dasselbe, nur Aktien & ETFs (Option)
 │   ├── jsonVisCrypto      dasselbe, nur Krypto (Option)
