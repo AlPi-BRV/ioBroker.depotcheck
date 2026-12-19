@@ -1,6 +1,6 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
-Stand: 2026-12-19, Version 0.0.3 auf main und dev (CI grün); npm noch 0.0.2 – Release v0.0.3 (18.12.) hat KEINEN Workflow ausgelöst, siehe unten
+Stand: 2026-12-19, Version 0.0.3 auf npm (Release v0.0.3 auf 600afe2, per Trusted Publishing am 19.12. um 10:15 UTC)
 main = e4b66e2 (0.0.2); dev ist weiter: CI ohne macOS, STAND.md (kommt mit dem nächsten Release nach main)
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
@@ -54,7 +54,6 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint
 
 ## Offen / zu prüfen
-- 19.12.: v0.0.3 neu veröffentlichen (siehe npm / Trusted Publishing)
 - Plan (18.12.): 0.0.3 im Alltag testen; Funde sammeln → daraus 0.1.0 machen und den Adapter im ioBroker-Forum vorstellen
 - 18.12.: Admin-Reiter VIS (Spalten anzeigen/fett je Spalte, Farben, Summenzeile, getrennte Tabellen jsonVisStocks/jsonVisCrypto, Sortierung nach Name/Wert/Heute/G/V/G/V % auf- oder absteigend, optional Aktien+Krypto gemischt); Verkäufe/realisierte Gewinne bewusst NICHT im Adapter (Alex' Wunsch); Spalte G/V % eigenständig; Anzeige kürzt Stückzahlen/Kleinstkurse
 - 18.12.: total.jsonVis auf dev – Alex testet im VIS-1-JSON-Tabellen-Widget (zeigt es HTML in Zellen? sonst Option „Farben als HTML“ aus)
