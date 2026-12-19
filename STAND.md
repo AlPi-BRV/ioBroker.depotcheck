@@ -54,6 +54,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint
 
 ## Offen / zu prüfen
+- Versionen auf dev: Vorabversion 0.0.4-alpha.N, bei jedem Push auf dev N hochzählen (io-package.json + package.json + package-lock.json, News-Eintrag mitziehen), damit Alex im Admin sieht, ob der dev-Stand installiert ist; beim Release auf die echte Version (0.1.0) umstellen und alpha-News entfernen
 - 19.12. (dev): total.stocksChange/-Percent, total.cryptoChange/-Percent; optionale Spalte „Heute €“ (dayValue, standardmäßig aus) gegen Verwechslung in der Summenzeile (Heute % vs. G/V seit Kauf); Sortierung zusätzlich nach Stückzahl, Kurs, Heute (Betrag)
 - 19.12.: Vermeintlicher Fehler „jsonVisStocks/Crypto bleiben []“ war nur die Admin-Objektansicht (zeigte alten Wert, F5 hilft); per `iobroker state get` geprüft: Werte korrekt geschrieben. Debug-Zeile „tables: …“ (Zeichen je Tabelle, split on/off) bleibt; setStateChangedAsync funktioniert unter js-controller 8.0.2
 - Plan: bis Weihnachten (24.12.2026) weiter sammeln (dev läuft bei Alex), dann 0.1.0 veröffentlichen und den Adapter im ioBroker-Forum vorstellen (Forenbeitrag gemeinsam schreiben)

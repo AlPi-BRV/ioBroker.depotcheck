@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.0.3",
+    "version": "0.0.4-alpha.0",
     "news": {
+      "0.0.4-alpha.0": {
+        "en": "Test version (dev): change per group, column Today (amount), more sort options",
+        "de": "Testversion (dev): Änderung je Gruppe, Spalte Heute (Betrag), weitere Sortierungen",
+        "ru": "Тестовая версия (dev): изменение по группам, столбец «Сегодня (сумма)», больше вариантов сортировки",
+        "pt": "Versão de teste (dev): variação por grupo, coluna Hoje (valor), mais opções de ordenação",
+        "nl": "Testversie (dev): verandering per groep, kolom Vandaag (bedrag), meer sorteeropties",
+        "fr": "Version de test (dev) : variation par groupe, colonne Aujourd’hui (montant), plus d’options de tri",
+        "it": "Versione di test (dev): variazione per gruppo, colonna Oggi (importo), più opzioni di ordinamento",
+        "es": "Versión de prueba (dev): variación por grupo, columna Hoy (importe), más opciones de ordenación",
+        "pl": "Wersja testowa (dev): zmiana na grupę, kolumna Dziś (kwota), więcej opcji sortowania",
+        "uk": "Тестова версія (dev): зміна за групами, стовпець «Сьогодні (сума)», більше варіантів сортування",
+        "zh-cn": "测试版（dev）：按组变动、今日（金额）列、更多排序选项"
+      },
       "0.0.3": {
         "en": "Formatted JSON table for VIS (total.jsonVis) with column names, units, colors and total row; settings tab VIS: columns to show and bold, sorting, separate tables for shares and crypto; shorter quantities and small prices in the tables",
         "de": "Formatierte JSON-Tabelle für VIS (total.jsonVis) mit Spaltennamen, Einheiten, Farben und Summenzeile; Reiter VIS: Spalten anzeigen und fett, Sortierung, getrennte Tabellen für Aktien und Krypto; kürzere Stückzahlen und Kleinstkurse in den Tabellen",
