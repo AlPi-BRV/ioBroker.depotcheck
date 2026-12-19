@@ -36,8 +36,6 @@ class Depotcheck extends utils.Adapter {
         this.symbols = {};
         /** object ids created in this run of the adapter */
         this.created = new Set();
-        /** last value written per state (for the "only if changed" check) */
-        this.written = new Map();
         this.language = 'en';
     }
 
