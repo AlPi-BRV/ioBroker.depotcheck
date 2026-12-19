@@ -121,7 +121,7 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.0.4 (2026-12-19)
 - New data points total.stocksChange / stocksChangePercent / cryptoChange / cryptoChangePercent (change today per group)
 - Formatted table: optional column "Today" as amount (e.g. "Heute €"), so the total row shows the day change in € next to %
 - Sorting also by quantity, price and today's change as amount

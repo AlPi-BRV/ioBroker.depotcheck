@@ -1,20 +1,20 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.0.4-alpha.0",
+    "version": "0.0.4",
     "news": {
-      "0.0.4-alpha.0": {
-        "en": "Test version (dev): change per group, column Today (amount), more sort options",
-        "de": "Testversion (dev): Änderung je Gruppe, Spalte Heute (Betrag), weitere Sortierungen",
-        "ru": "Тестовая версия (dev): изменение по группам, столбец «Сегодня (сумма)», больше вариантов сортировки",
-        "pt": "Versão de teste (dev): variação por grupo, coluna Hoje (valor), mais opções de ordenação",
-        "nl": "Testversie (dev): verandering per groep, kolom Vandaag (bedrag), meer sorteeropties",
-        "fr": "Version de test (dev) : variation par groupe, colonne Aujourd’hui (montant), plus d’options de tri",
-        "it": "Versione di test (dev): variazione per gruppo, colonna Oggi (importo), più opzioni di ordinamento",
-        "es": "Versión de prueba (dev): variación por grupo, columna Hoy (importe), más opciones de ordenación",
-        "pl": "Wersja testowa (dev): zmiana na grupę, kolumna Dziś (kwota), więcej opcji sortowania",
-        "uk": "Тестова версія (dev): зміна за групами, стовпець «Сьогодні (сума)», більше варіантів сортування",
-        "zh-cn": "测试版（dev）：按组变动、今日（金额）列、更多排序选项"
+      "0.0.4": {
+        "en": "New data points: change today per group (shares/crypto, amount and %); formatted table: optional column Today (amount), sorting also by quantity, price and today's amount; debug line with table sizes",
+        "de": "Neue Datenpunkte: Tagesänderung je Gruppe (Aktien/Krypto, Betrag und %); formatierte Tabelle: optionale Spalte Heute (Betrag), Sortierung auch nach Stückzahl, Kurs und Heute (Betrag); Debug-Zeile mit Tabellengrößen",
+        "ru": "Новые точки данных: изменение за день по группам (акции/крипто, сумма и %); форматированная таблица: дополнительный столбец «Сегодня (сумма)», сортировка также по количеству, курсу и сумме за сегодня; отладочная строка с размерами таблиц",
+        "pt": "Novos pontos de dados: variação do dia por grupo (ações/cripto, valor e %); tabela formatada: coluna opcional Hoje (valor), ordenação também por quantidade, cotação e valor de hoje; linha de depuração com tamanhos das tabelas",
+        "nl": "Nieuwe datapunten: dagverandering per groep (aandelen/crypto, bedrag en %); opgemaakte tabel: optionele kolom Vandaag (bedrag), sorteren ook op aantal, koers en bedrag van vandaag; debugregel met tabelgroottes",
+        "fr": "Nouveaux points de données : variation du jour par groupe (actions/crypto, montant et %) ; tableau formaté : colonne optionnelle Aujourd’hui (montant), tri aussi par quantité, cours et montant du jour ; ligne de débogage avec la taille des tableaux",
+        "it": "Nuovi datapoint: variazione giornaliera per gruppo (azioni/cripto, importo e %); tabella formattata: colonna opzionale Oggi (importo), ordinamento anche per quantità, prezzo e importo di oggi; riga di debug con le dimensioni delle tabelle",
+        "es": "Nuevos puntos de datos: variación del día por grupo (acciones/cripto, importe y %); tabla con formato: columna opcional Hoy (importe), ordenación también por cantidad, cotización e importe de hoy; línea de depuración con el tamaño de las tablas",
+        "pl": "Nowe punkty danych: dzienna zmiana na grupę (akcje/krypto, kwota i %); sformatowana tabela: opcjonalna kolumna Dziś (kwota), sortowanie także po ilości, kursie i dzisiejszej kwocie; linia debugowania z rozmiarami tabel",
+        "uk": "Нові точки даних: денна зміна за групами (акції/крипто, сума та %); відформатована таблиця: додатковий стовпець «Сьогодні (сума)», сортування також за кількістю, курсом і сумою за сьогодні; рядок налагодження з розмірами таблиць",
+        "zh-cn": "新数据点：按组的当日变动（股票/加密货币，金额和 %）；格式化表格：可选“今日（金额）”列，还可按数量、价格和今日金额排序；调试行显示表格大小"
       },
       "0.0.3": {
         "en": "Formatted JSON table for VIS (total.jsonVis) with column names, units, colors and total row; settings tab VIS: columns to show and bold, sorting, separate tables for shares and crypto; shorter quantities and small prices in the tables",

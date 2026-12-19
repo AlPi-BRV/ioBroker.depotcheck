@@ -1,6 +1,6 @@
 {
   "name": "iobroker.depotcheck",
-  "version": "0.0.4-alpha.0",
+  "version": "0.0.4",
   "description": "Prices and value of your shares, ETFs, funds and crypto currencies in ioBroker – with profit/loss and total value of your depot",
   "author": {
     "name": "Alexander Pietz",
