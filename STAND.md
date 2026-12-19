@@ -43,8 +43,8 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - info.symbols – gefundene Symbole/IDs (Cache, damit die Suche nur einmal läuft; neu bei geänderter ISIN oder Börse)
 
 ## npm / Trusted Publishing
-- WICHTIG: Der Commit, auf den das Release-Tag zeigt, darf NICHT „[skip ci]“ in der Nachricht haben – sonst startet GitHub den Workflow für das Tag gar nicht. Genau das ist bei v0.0.3 passiert (Tag auf 4dd1538 „STAND.md … [skip ci]“) → Release v0.0.3 + Tag löschen und neu anlegen, Target main (Commit ohne [skip ci])
-- Daher: STAND.md-Commits auf main nur ohne [skip ci], oder STAND.md-Änderungen erst nach dem Release
+- WICHTIG: Der Commit, auf den das Release-Tag zeigt, darf den Skip-Marker (eckige Klammern + skip ci) NIRGENDS in der Commit-Nachricht haben – auch nicht als Zitat – sonst startet GitHub den Workflow für das Tag gar nicht. Genau das ist bei v0.0.3 passiert (Tag auf 4dd1538; beim 2. Versuch am 19.12. lag es auf 58ef07c, dessen Nachricht den Marker als Zitat enthielt – GitHub übersprang auch den) → Release v0.0.3 + Tag löschen und neu anlegen, Target main (Commit ohne [skip ci])
+- Daher: vor einem Release prüfen, dass der letzte Commit auf main einen Workflow-Lauf hat (Actions-Seite)
 - 0.0.1 von Hand veröffentlicht (17.12., aus main 542a844); „0.0.0-stage“ in der Versionsliste ist ein Rest des Anlegens
 - Trusted Publisher angelegt am 17.12. und mit Release v0.0.2 bestätigt (17.12., per Workflow mit Provenance veröffentlicht)
 - macOS-Runner bei GitHub oft ausgelastet: Job wird nach ~15 min abgebrochen → deploy übersprungen; dann im Lauf „Re-run failed jobs“
