@@ -36,6 +36,8 @@ class Depotcheck extends utils.Adapter {
         this.symbols = {};
         /** object ids created in this run of the adapter */
         this.created = new Set();
+        /** last value written per state (for the "only if changed" check) */
+        this.written = new Map();
         this.language = 'en';
     }
 
@@ -443,7 +445,21 @@ class Depotcheck extends utils.Adapter {
             await this.extendObjectAsync(id, { type: 'state', common: common(def, this.currency), native: {} });
             this.created.add(id);
         }
-        await this.setStateChangedAsync(id, val === undefined ? null : val, true);
+        const v = val === undefined ? null : val;
+        // own "only if changed" check: setStateChangedAsync did not write under js-controller 8.0.2
+        if (!this.written.has(id)) {
+            try {
+                const st = await this.getStateAsync(id);
+                this.written.set(id, st && st.ack ? st.val : Symbol('unknown'));
+            } catch {
+                this.written.set(id, Symbol('unknown'));
+            }
+        }
+        if (this.written.get(id) === v) {
+            return;
+        }
+        await this.setStateAsync(id, v, true);
+        this.written.set(id, v);
     }
 
     /**
@@ -555,6 +571,9 @@ class Depotcheck extends utils.Adapter {
         for (const [key, def] of Object.entries(TOTAL_STATES)) {
             await this.put(`total.${key}`, def, values[key]);
         }
+        this.log.debug(
+            `tables: jsonVis ${values.jsonVis.length} chars, jsonVisStocks ${values.jsonVisStocks.length}, jsonVisCrypto ${values.jsonVisCrypto.length} (split ${this.config.jsonVisSplit ? 'on' : 'off'})`,
+        );
     }
 
     /**
@@ -581,6 +600,7 @@ class Depotcheck extends utils.Adapter {
                     for (const id of [...this.created]) {
                         if (id === rel || id.startsWith(`${rel}.`)) {
                             this.created.delete(id);
+                            this.written.delete(id);
                         }
                     }
                 }
