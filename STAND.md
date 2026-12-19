@@ -1,6 +1,6 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
-Stand: 2026-12-19, Version 0.0.4 auf main und dev – Release v0.0.4 durch Alex; npm 0.0.3
+Stand: 2026-12-19, Version 0.0.4 auf npm (Release v0.0.4 auf 4875bca, 19.12. 14:56 UTC, im ersten Anlauf); nächste dev-Version 0.0.5-alpha.0 bzw. 0.1.0-alpha.0
 main = e4b66e2 (0.0.2); dev ist weiter: CI ohne macOS, STAND.md (kommt mit dem nächsten Release nach main)
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
