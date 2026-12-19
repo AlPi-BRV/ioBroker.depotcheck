@@ -119,9 +119,6 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-- Fix: values were not updated under js-controller 8 (own "only if changed" check instead of setStateChanged)
-
 ### 0.0.3 (2026-12-18)
 - New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the new settings tab "VIS": columns to show, bold columns, sorting (name, value, today, profit/loss), colors, total row, optionally separate tables `total.jsonVisStocks` / `total.jsonVisCrypto`)
 - Tables: quantities and very small prices are shown shorter (display only, the data points keep all decimals)

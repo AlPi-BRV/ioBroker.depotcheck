@@ -445,21 +445,7 @@ class Depotcheck extends utils.Adapter {
             await this.extendObjectAsync(id, { type: 'state', common: common(def, this.currency), native: {} });
             this.created.add(id);
         }
-        const v = val === undefined ? null : val;
-        // own "only if changed" check: setStateChangedAsync did not write under js-controller 8.0.2
-        if (!this.written.has(id)) {
-            try {
-                const st = await this.getStateAsync(id);
-                this.written.set(id, st && st.ack ? st.val : Symbol('unknown'));
-            } catch {
-                this.written.set(id, Symbol('unknown'));
-            }
-        }
-        if (this.written.get(id) === v) {
-            return;
-        }
-        await this.setStateAsync(id, v, true);
-        this.written.set(id, v);
+        await this.setStateChangedAsync(id, val === undefined ? null : val, true);
     }
 
     /**
@@ -600,7 +586,6 @@ class Depotcheck extends utils.Adapter {
                     for (const id of [...this.created]) {
                         if (id === rel || id.startsWith(`${rel}.`)) {
                             this.created.delete(id);
-                            this.written.delete(id);
                         }
                     }
                 }
