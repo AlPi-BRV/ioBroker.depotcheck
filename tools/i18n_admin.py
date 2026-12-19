@@ -179,7 +179,10 @@ config = {
                 'jsonVisSort': {'type': 'select', 'label': 'Sort by', 'default': '', 'hidden': 'data.jsonVis === false', 'newLine': True, 'xs': 12, 'sm': 12, 'md': 4, 'lg': 4, 'xl': 4, 'options': [
                     {'label': 'Order of the configuration', 'value': ''},
                     {'label': 'Name', 'value': 'name'},
+                    {'label': 'Quantity', 'value': 'qty'},
+                    {'label': 'Price', 'value': 'price'},
                     {'label': 'Value', 'value': 'value'},
+                    {'label': 'Today (amount)', 'value': 'dayValue'},
                     {'label': 'Today', 'value': 'day'},
                     {'label': 'Profit/loss', 'value': 'profit'},
                     {'label': 'Profit/loss in %', 'value': 'profitPercent'},

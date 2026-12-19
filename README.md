@@ -124,10 +124,11 @@ This adapter only shows prices from public sources. They can be delayed, incompl
 ### **WORK IN PROGRESS**
 - New data points total.stocksChange / stocksChangePercent / cryptoChange / cryptoChangePercent (change today per group)
 - Formatted table: optional column "Today" as amount (e.g. "Heute €"), so the total row shows the day change in € next to %
+- Sorting also by quantity, price and today's change as amount
 - Debug line with the size of the tables
 
 ### 0.0.3 (2026-12-18)
-- New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the new settings tab "VIS": columns to show, bold columns, sorting (name, value, today, profit/loss), colors, total row, optionally separate tables `total.jsonVisStocks` / `total.jsonVisCrypto`)
+- New data point `total.jsonVis`: JSON table for VIS with column names (profit/loss in € and % in separate columns), formatted numbers, colors and total row (options in the new settings tab "VIS": columns to show, bold columns, sorting (name, quantity, price, value, today as amount or %, profit/loss), colors, total row, optionally separate tables `total.jsonVisStocks` / `total.jsonVisCrypto`)
 - Tables: quantities and very small prices are shown shorter (display only, the data points keep all decimals)
 
 ### 0.0.2 (2026-12-17)

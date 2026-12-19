@@ -333,6 +333,14 @@ describe('lib/render', () => {
         assert.strictEqual(names(sortPositions(list, { sort: 'value', sortDesc: true, sortMixed: true })), 'CAB');
         assert.strictEqual(names(sortPositions(list, { sort: 'profit', sortMixed: true })), 'ACB');
         assert.strictEqual(names(sortPositions(list, { sort: 'name' })), 'ABC');
+        const more = [
+            { kind: 'stock', name: 'X', quantity: 5, price: 3, change: -2 },
+            { kind: 'stock', name: 'Y', quantity: 50, price: 1, change: 7 },
+            { kind: 'stock', name: 'Z', quantity: 1, price: 900, change: null },
+        ];
+        assert.strictEqual(names(sortPositions(more, { sort: 'qty', sortDesc: true })), 'YXZ');
+        assert.strictEqual(names(sortPositions(more, { sort: 'price' })), 'YXZ');
+        assert.strictEqual(names(sortPositions(more, { sort: 'dayValue', sortDesc: true })), 'YXZ');
     });
 
     it('optional column Today (amount) and its total', () => {
