@@ -1,7 +1,7 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
-Stand: 2026-12-19, Version 0.0.4 auf npm (Release v0.0.4 auf 4875bca, 19.12. 14:56 UTC, im ersten Anlauf); nächste dev-Version 0.0.5-alpha.0 bzw. 0.1.0-alpha.0
-main = e4b66e2 (0.0.2); dev ist weiter: CI ohne macOS, STAND.md (kommt mit dem nächsten Release nach main)
+Stand: 2026-12-23, 0.0.4 auf npm (Release v0.0.4 auf 4875bca, 19.12.); 0.1.0 auf dev vorbereitet (Version, News, Changelog), noch nicht veröffentlicht
+main = ba3f7f8 (0.0.4 + PR #1: @iobroker/adapter-dev 2.0.0); für das Release dev per Fast-Forward nach main, dann Release v0.1.0 (Changelog-Datum in README ist der 24.12.2026 – bei anderem Tag anpassen)
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
 Autor: Alexander Pietz <alex@1-5worlds.de>
@@ -58,6 +58,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - 19.12. (dev): total.stocksChange/-Percent, total.cryptoChange/-Percent; optionale Spalte „Heute €“ (dayValue, standardmäßig aus) gegen Verwechslung in der Summenzeile (Heute % vs. G/V seit Kauf); Sortierung zusätzlich nach Stückzahl, Kurs, Heute (Betrag)
 - 19.12.: Vermeintlicher Fehler „jsonVisStocks/Crypto bleiben []“ war nur die Admin-Objektansicht (zeigte alten Wert, F5 hilft); per `iobroker state get` geprüft: Werte korrekt geschrieben. Debug-Zeile „tables: …“ (Zeichen je Tabelle, split on/off) bleibt; setStateChangedAsync funktioniert unter js-controller 8.0.2
 - Plan: bis Weihnachten (24.12.2026) weiter sammeln (dev läuft bei Alex), dann 0.1.0 veröffentlichen und den Adapter im ioBroker-Forum vorstellen (Forenbeitrag gemeinsam schreiben)
+- 23.12.: tsconfig moduleResolution node → bundler (node ist in TypeScript 6 veraltet; adapter-core 3.5.0 nutzt für js-controller 8 ebenfalls bundler) – betrifft nur die Typprüfung
 - 18.12.: Admin-Reiter VIS (Spalten anzeigen/fett je Spalte, Farben, Summenzeile, getrennte Tabellen jsonVisStocks/jsonVisCrypto, Sortierung nach Name/Wert/Heute/G/V/G/V % auf- oder absteigend, optional Aktien+Krypto gemischt); Verkäufe/realisierte Gewinne bewusst NICHT im Adapter (Alex' Wunsch); Spalte G/V % eigenständig; Anzeige kürzt Stückzahlen/Kleinstkurse
 - 18.12.: total.jsonVis auf dev – Alex testet im VIS-1-JSON-Tabellen-Widget (zeigt es HTML in Zellen? sonst Option „Farben als HTML“ aus)
 - Noch testen: Suche per WKN, US-Aktien mit Umrechnung, ETFs, CoinGecko mit Key

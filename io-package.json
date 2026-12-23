@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.0.4",
+    "version": "0.1.0",
     "news": {
+      "0.1.0": {
+        "en": "First version for public testing in the forum; no functional changes since 0.0.4",
+        "de": "Erste Version für den öffentlichen Test im Forum; keine Funktionsänderungen gegenüber 0.0.4",
+        "ru": "Первая версия для открытого тестирования на форуме; без функциональных изменений по сравнению с 0.0.4",
+        "pt": "Primeira versão para teste público no fórum; sem alterações funcionais em relação à 0.0.4",
+        "nl": "Eerste versie voor openbare test in het forum; geen functionele wijzigingen ten opzichte van 0.0.4",
+        "fr": "Première version pour le test public sur le forum ; aucun changement fonctionnel depuis la 0.0.4",
+        "it": "Prima versione per il test pubblico nel forum; nessuna modifica funzionale rispetto alla 0.0.4",
+        "es": "Primera versión para pruebas públicas en el foro; sin cambios funcionales respecto a la 0.0.4",
+        "pl": "Pierwsza wersja do publicznych testów na forum; bez zmian funkcjonalnych względem 0.0.4",
+        "uk": "Перша версія для відкритого тестування на форумі; без функціональних змін порівняно з 0.0.4",
+        "zh-cn": "首个在论坛公开测试的版本；与 0.0.4 相比无功能变化"
+      },
       "0.0.4": {
         "en": "New data points: change today per group (shares/crypto, amount and %); formatted table: optional column Today (amount), sorting also by quantity, price and today's amount; debug line with table sizes",
         "de": "Neue Datenpunkte: Tagesänderung je Gruppe (Aktien/Krypto, Betrag und %); formatierte Tabelle: optionale Spalte Heute (Betrag), Sortierung auch nach Stückzahl, Kurs und Heute (Betrag); Debug-Zeile mit Tabellengrößen",
