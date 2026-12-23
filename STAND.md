@@ -1,7 +1,7 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
 Stand: 2026-12-23, Version 0.1.0 auf npm (Release v0.1.0 auf 0cd2313, 23.12. 14:00 UTC, im ersten Anlauf; auf npm sichtbar erst ca. 5 min nach dem Deploy)
-main = 0cd2313 (0.1.0); nächste dev-Version 0.1.1-alpha.0; nächster Schritt: Forenbeitrag (Kategorie Tester)
+main = 0cd2313 (0.1.0); nächste dev-Version 0.1.1-alpha.0; Forum-Testthread seit 23.12.: https://forum.iobroker.net/topic/86151/test-adapter-depotcheck-v0.1.x-aktien-etfs-krypto
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
 Autor: Alexander Pietz <alex@1-5worlds.de>
@@ -57,7 +57,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Versionen auf dev: Vorabversion 0.0.4-alpha.N, nach einem Release mit der nächsten Version weiterzählen (z. B. 0.0.5-alpha.0 bzw. 0.1.0-alpha.0), bei jedem Push auf dev N hochzählen (io-package.json + package.json + package-lock.json, News-Eintrag mitziehen), damit Alex im Admin sieht, ob der dev-Stand installiert ist; beim Release auf die echte Version (0.1.0) umstellen und alpha-News entfernen
 - 19.12. (dev): total.stocksChange/-Percent, total.cryptoChange/-Percent; optionale Spalte „Heute €“ (dayValue, standardmäßig aus) gegen Verwechslung in der Summenzeile (Heute % vs. G/V seit Kauf); Sortierung zusätzlich nach Stückzahl, Kurs, Heute (Betrag)
 - 19.12.: Vermeintlicher Fehler „jsonVisStocks/Crypto bleiben []“ war nur die Admin-Objektansicht (zeigte alten Wert, F5 hilft); per `iobroker state get` geprüft: Werte korrekt geschrieben. Debug-Zeile „tables: …“ (Zeichen je Tabelle, split on/off) bleibt; setStateChangedAsync funktioniert unter js-controller 8.0.2
-- Plan: bis Weihnachten (24.12.2026) weiter sammeln (dev läuft bei Alex), dann 0.1.0 veröffentlichen und den Adapter im ioBroker-Forum vorstellen (Forenbeitrag gemeinsam schreiben)
+- 23.12.: 0.1.0 veröffentlicht und im Forum vorgestellt; nächster Schritt: Rückmeldungen sammeln (gebeten um Test von WKN-Suche, US-Aktien, Fonds, CoinGecko mit Key); ETFs per ISIN laufen bei Alex
 - 23.12.: tsconfig moduleResolution node → bundler (node ist in TypeScript 6 veraltet; adapter-core 3.5.0 nutzt für js-controller 8 ebenfalls bundler) – betrifft nur die Typprüfung
 - 18.12.: Admin-Reiter VIS (Spalten anzeigen/fett je Spalte, Farben, Summenzeile, getrennte Tabellen jsonVisStocks/jsonVisCrypto, Sortierung nach Name/Wert/Heute/G/V/G/V % auf- oder absteigend, optional Aktien+Krypto gemischt); Verkäufe/realisierte Gewinne bewusst NICHT im Adapter (Alex' Wunsch); Spalte G/V % eigenständig; Anzeige kürzt Stückzahlen/Kleinstkurse
 - 18.12.: total.jsonVis auf dev – Alex testet im VIS-1-JSON-Tabellen-Widget (zeigt es HTML in Zellen? sonst Option „Farben als HTML“ aus)
