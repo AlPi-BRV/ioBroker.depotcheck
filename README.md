@@ -121,7 +121,7 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.1.0 (2026-12-24)
+### 0.1.0 (2026-12-23)
 - First version for public testing in the forum; no functional changes since 0.0.4
 - Development: `@iobroker/adapter-dev` 2.0.0, TypeScript setting `moduleResolution` changed to `bundler`
 
