@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.1.0",
+    "version": "0.1.1-alpha.0",
     "news": {
+      "0.1.1-alpha.0": {
+        "en": "Test version (dev): settings tab VIS uses the full width on phones",
+        "de": "Testversion (dev): Reiter VIS nutzt auf dem Handy die volle Breite",
+        "ru": "Тестовая версия (dev): вкладка VIS использует всю ширину на телефоне",
+        "pt": "Versão de teste (dev): o separador VIS usa toda a largura no telemóvel",
+        "nl": "Testversie (dev): tabblad VIS gebruikt op de telefoon de volledige breedte",
+        "fr": "Version de test (dev) : l’onglet VIS utilise toute la largeur sur téléphone",
+        "it": "Versione di test (dev): la scheda VIS usa tutta la larghezza sul telefono",
+        "es": "Versión de prueba (dev): la pestaña VIS usa todo el ancho en el móvil",
+        "pl": "Wersja testowa (dev): zakładka VIS używa pełnej szerokości na telefonie",
+        "uk": "Тестова версія (dev): вкладка VIS використовує всю ширину на телефоні",
+        "zh-cn": "测试版（dev）：VIS 选项卡在手机上使用全宽"
+      },
       "0.1.0": {
         "en": "First version for public testing in the forum; no functional changes since 0.0.4",
         "de": "Erste Version für den öffentlichen Test im Forum; keine Funktionsänderungen gegenüber 0.0.4",
