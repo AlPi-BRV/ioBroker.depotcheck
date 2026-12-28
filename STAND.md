@@ -1,7 +1,7 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
 Stand: 2026-12-28, Version 0.1.0 auf npm (Release v0.1.0 auf 0cd2313, 23.12., im ersten Anlauf; auf npm sichtbar erst ca. 5 min nach dem Deploy)
-main = 0cd2313 (0.1.0); dev = 0.1.1-alpha.2 (Diagrammdaten Tag/Woche; Reiter VIS auf dem Handy in voller Breite), noch nicht veröffentlicht, wartet auf Alex' Test; Forum-Testthread (28.12.: noch keine Antworten): https://forum.iobroker.net/topic/86151/test-adapter-depotcheck-v0.1.x-aktien-etfs-krypto
+main = 0cd2313 (0.1.0); dev = 0.1.1-alpha.3 (Diagrammdaten Tag/Woche; Zeitpunkt des letzten Aktienkurses total.stocksTime/-Text; Reiter VIS auf dem Handy in voller Breite), noch nicht veröffentlicht, wartet auf Alex' Test; Forum-Testthread (28.12.: noch keine Antworten): https://forum.iobroker.net/topic/86151/test-adapter-depotcheck-v0.1.x-aktien-etfs-krypto
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
 Autor: Alexander Pietz <alex@1-5worlds.de>
@@ -56,7 +56,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint; npm-Mitbesitzer bluefox ist gesetzt; für Stable braucht es zusätzlich Rückmeldungen im Forum-Testthread
 
 ## Offen / zu prüfen
-- 28.12. (dev, 0.1.1-alpha.2): Diagrammdaten auf Alex' Wunsch, bewusst nur fürs Gesamtdepot (alles andere per History-Adapter); Diagramme beginnen leer, kein Nachladen alter Kurse
+- 28.12. (dev, 0.1.1-alpha.3): Diagrammdaten auf Alex' Wunsch, bewusst nur fürs Gesamtdepot (alles andere per History-Adapter); Diagramme beginnen leer, kein Nachladen alter Kurse
 - Versionen auf dev: Vorabversion, zurzeit 0.1.1-alpha.N, nach einem Release mit der nächsten Version weiterzählen (z. B. 0.1.2-alpha.0), bei jedem Push auf dev N hochzählen (io-package.json + package.json + package-lock.json, News-Eintrag mitziehen), damit Alex im Admin sieht, ob der dev-Stand installiert ist; beim Release auf die echte Version (0.1.1) umstellen und alpha-News entfernen
 - 19.12. (dev): total.stocksChange/-Percent, total.cryptoChange/-Percent; optionale Spalte „Heute €“ (dayValue, standardmäßig aus) gegen Verwechslung in der Summenzeile (Heute % vs. G/V seit Kauf); Sortierung zusätzlich nach Stückzahl, Kurs, Heute (Betrag)
 - 19.12.: Vermeintlicher Fehler „jsonVisStocks/Crypto bleiben []“ war nur die Admin-Objektansicht (zeigte alten Wert, F5 hilft); per `iobroker state get` geprüft: Werte korrekt geschrieben. Debug-Zeile „tables: …“ (Zeichen je Tabelle, split on/off) bleibt; setStateChangedAsync funktioniert unter js-controller 8.0.2

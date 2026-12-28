@@ -23,6 +23,7 @@ const {
     summaryRows,
     summaryVisRows,
     summaryHtml,
+    timeText,
 } = require('./lib/render');
 
 const INTERVALS = [10, 20, 30, 60]; // minutes
@@ -536,6 +537,22 @@ class Depotcheck extends utils.Adapter {
     }
 
     /**
+     * Time of the newest share price: during trading hours the current price, afterwards the close.
+     * Without any new price the last known time stays.
+     *
+     * @param {any[]} stocks share positions
+     * @returns {Promise<number|null>} time
+     */
+    async lastStocksTime(stocks) {
+        const times = stocks.map(p => p.time).filter(t => Number.isFinite(t) && t > 0);
+        if (times.length || !stocks.length) {
+            return times.length ? Math.max(...times) : null;
+        }
+        const st = await this.getStateAsync('total.stocksTime');
+        return st && typeof st.val === 'number' ? st.val : null;
+    }
+
+    /**
      * Totals, JSON and HTML table.
      *
      * @param {any[]} stocks share positions
@@ -571,9 +588,12 @@ class Depotcheck extends utils.Adapter {
         this.chartPercent = addPoint(this.chartPercent, now, point ? t.profitPercent : null);
         const dayValue = since(this.chartValue, now - DAY);
         const dayPercent = since(this.chartPercent, now - DAY);
+        const stocksTime = await this.lastStocksTime(stocks);
         const chartOpts = { lang: this.language, unit };
         const values = {
             ...t,
+            stocksTime,
+            stocksTimeText: timeText(stocksTime, this.language, now),
             chartDay: JSON.stringify(dayValue),
             chartWeek: JSON.stringify(this.chartValue),
             chartDayPercent: JSON.stringify(dayPercent),

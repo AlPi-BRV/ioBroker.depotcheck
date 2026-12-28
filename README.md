@@ -97,6 +97,8 @@ depotcheck.0
 │   ├── jsonVis            table as JSON, formatted for VIS
 │   ├── jsonVisStocks      same, shares & ETFs only (option)
 │   ├── jsonVisCrypto      same, crypto only (option)
+│   ├── stocksTime         time of the newest share price – after trading hours the close (timestamp)
+│   ├── stocksTimeText     same as text: `17:35`, on another day `Wed 2026-12-23 17:35`
 │   ├── chartDay, chartWeek   chart data: value, last 24 h / 7 days
 │   ├── chartDayPercent, chartWeekPercent   chart data: profit/loss in %
 │   ├── jsonChartDay, jsonChartWeek   both curves, ready for the Material Design JSON Chart
@@ -137,8 +139,9 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.1.1-alpha.2 (2026-12-28)
+### 0.1.1-alpha.3 (2026-12-28)
 - New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts; `total.jsonChartDay` / `total.jsonChartWeek` ready-made for the JSON Chart of the Material Design widgets
+- New data points `total.stocksTime` / `total.stocksTimeText`: time of the last share price (after trading hours the close)
 - Settings tab VIS uses the full width on phones
 
 ### 0.1.0 (2026-12-23)

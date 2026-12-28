@@ -6,7 +6,7 @@ const { Yahoo, pickQuote, parseChart } = require('../lib/yahoo');
 const { CoinGecko, pickCoin } = require('../lib/coingecko');
 const { position, totals, parseNumber, isIsin, roundPrice } = require('../lib/portfolio');
 const chartData = require('../lib/chart');
-const { summaryHtml, summaryRows, summaryVisRows } = require('../lib/render');
+const { timeText, summaryHtml, summaryRows, summaryVisRows } = require('../lib/render');
 const { POSITION_STATES, TOTAL_STATES, LANGS } = require('../lib/datapoints');
 const { RateLimitError } = require('../lib/http');
 
@@ -342,6 +342,14 @@ describe('lib/render', () => {
         assert.strictEqual(names(sortPositions(more, { sort: 'qty', sortDesc: true })), 'YXZ');
         assert.strictEqual(names(sortPositions(more, { sort: 'price' })), 'YXZ');
         assert.strictEqual(names(sortPositions(more, { sort: 'dayValue', sortDesc: true })), 'YXZ');
+    });
+
+    it('time as text (today only the time)', () => {
+        const ts = new Date(2026, 11, 23, 17, 35).getTime();
+        assert.strictEqual(timeText(ts, 'de', new Date(2026, 11, 23, 20, 0).getTime()), '17:35');
+        assert.strictEqual(timeText(ts, 'de', new Date(2026, 11, 28, 8, 0).getTime()), 'Mi 23.12. 17:35');
+        assert.strictEqual(timeText(ts, 'en', new Date(2026, 11, 28, 8, 0).getTime()), 'Wed 2026-12-23 17:35');
+        assert.strictEqual(timeText(null, 'de'), '');
     });
 
     it('optional column Today (amount) and its total', () => {

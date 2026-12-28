@@ -84,6 +84,8 @@ depotcheck.0
 │   ├── jsonVis            Tabelle als JSON, formatiert für VIS
 │   ├── jsonVisStocks      dasselbe, nur Aktien & ETFs (Option)
 │   ├── jsonVisCrypto      dasselbe, nur Krypto (Option)
+│   ├── stocksTime         Zeitpunkt des neuesten Aktienkurses – nach Handelsende der Börsenschluss (Zeitstempel)
+│   ├── stocksTimeText     dasselbe als Text: `17:35`, an einem anderen Tag `Mi 23.12. 17:35`
 │   ├── chartDay, chartWeek   Diagrammdaten: Wert, letzte 24 h / 7 Tage
 │   ├── chartDayPercent, chartWeekPercent   Diagrammdaten: Gewinn/Verlust in %
 │   ├── jsonChartDay, jsonChartWeek   beide Kurven, fertig für das JSON Chart von Material Design
