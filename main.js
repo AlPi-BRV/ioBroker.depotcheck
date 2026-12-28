@@ -15,6 +15,7 @@ const { CoinGecko } = require('./lib/coingecko');
 const { RateLimitError } = require('./lib/http');
 const { position, totals, roundPrice, parseNumber, isIsin } = require('./lib/portfolio');
 const { POSITION_STATES, TOTAL_STATES, TOP, common, CURRENCY_SIGN } = require('./lib/datapoints');
+const { restorePoints, addPoint, since, DAY } = require('./lib/chart');
 const {
     VIS_COLUMNS,
     VIS_HIDDEN_DEFAULT,
@@ -41,6 +42,9 @@ class Depotcheck extends utils.Adapter {
         this.pausedUntil = 0;
         /** found symbols / coin ids: key → info (kept in info.symbols) */
         this.symbols = {};
+        /** points of the last 7 days for the charts (kept in total.chartWeek / chartWeekPercent) */
+        this.chartValue = [];
+        this.chartPercent = [];
         /** object ids created in this run of the adapter */
         this.created = new Set();
         this.language = 'en';
@@ -68,6 +72,8 @@ class Depotcheck extends utils.Adapter {
         } catch {
             this.symbols = {};
         }
+
+        await this.loadCharts();
 
         await this.setStateAsync('info.connection', false, true);
         this.subscribeStates('info.refresh');
@@ -206,7 +212,7 @@ class Depotcheck extends utils.Adapter {
             ok = all.filter(p => p.price !== null).length;
             failed = all.length - ok;
 
-            await this.writeTotals(stocks, coins);
+            await this.writeTotals(stocks, coins, ok > 0);
             await this.cleanup(new Set([...stocks.map(p => `stocks.${p.id}`), ...coins.map(p => `crypto.${p.id}`)]));
             await this.setStateAsync('info.symbols', JSON.stringify(this.symbols), true);
 
@@ -510,12 +516,33 @@ class Depotcheck extends utils.Adapter {
     }
 
     /**
+     * Reads the saved chart points, so the charts continue after a restart.
+     * After a change of the depot currency the old values no longer fit and are dropped (percent stays).
+     */
+    async loadCharts() {
+        const now = Date.now();
+        try {
+            const obj = await this.getObjectAsync('total.value');
+            const unit = CURRENCY_SIGN[this.currency] || this.currency;
+            if (obj && obj.common.unit === unit) {
+                const st = await this.getStateAsync('total.chartWeek');
+                this.chartValue = restorePoints(st && st.val, now);
+            }
+            const st = await this.getStateAsync('total.chartWeekPercent');
+            this.chartPercent = restorePoints(st && st.val, now);
+        } catch (e) {
+            this.log.debug(`Saved chart points not readable: ${e.message}`);
+        }
+    }
+
+    /**
      * Totals, JSON and HTML table.
      *
      * @param {any[]} stocks share positions
      * @param {any[]} coins crypto positions
+     * @param {boolean} fresh at least one new price – only then the charts get a new point
      */
-    async writeTotals(stocks, coins) {
+    async writeTotals(stocks, coins, fresh) {
         if (!this.created.has('total')) {
             await this.extendObjectAsync('total', { type: 'channel', common: { name: TOP.total }, native: {} });
             this.created.add('total');
@@ -538,8 +565,16 @@ class Depotcheck extends utils.Adapter {
             sortDesc: !!cfg.jsonVisSortDesc,
             sortMixed: !!cfg.jsonVisSortMixed,
         };
+        const now = Date.now();
+        const point = fresh && t.value > 0;
+        this.chartValue = addPoint(this.chartValue, now, point ? t.value : null);
+        this.chartPercent = addPoint(this.chartPercent, now, point ? t.profitPercent : null);
         const values = {
             ...t,
+            chartDay: JSON.stringify(since(this.chartValue, now - DAY)),
+            chartWeek: JSON.stringify(this.chartValue),
+            chartDayPercent: JSON.stringify(since(this.chartPercent, now - DAY)),
+            chartWeekPercent: JSON.stringify(this.chartPercent),
             stocksValue: ts.value,
             stocksChange: ts.change,
             stocksChangePercent: ts.changePercent,

@@ -84,6 +84,8 @@ depotcheck.0
 │   ├── jsonVis            Tabelle als JSON, formatiert für VIS
 │   ├── jsonVisStocks      dasselbe, nur Aktien & ETFs (Option)
 │   ├── jsonVisCrypto      dasselbe, nur Krypto (Option)
+│   ├── chartDay, chartWeek   Diagrammdaten: Wert, letzte 24 h / 7 Tage
+│   ├── chartDayPercent, chartWeekPercent   Diagrammdaten: Gewinn/Verlust in %
 │   └── html               fertige Tabelle für VIS
 └── info
     ├── connection, lastUpdate, lastError
@@ -98,6 +100,17 @@ Kann ein Kurs nicht gelesen werden, bleiben die letzten Werte stehen und `error`
 Widget **basic – String (unescaped)** mit dem Objekt `depotcheck.0.total.html`. Die Tabelle übernimmt die Schrift des Widgets; Plus ist grün, Minus rot.
 
 Für JSON-Tabellen-Widgets gibt es `depotcheck.0.total.jsonVis`: Die Spalten heißen schon richtig (Name, Art, Stück, Kurs, Wert, Heute, Gewinn/Verlust, G/V %), die Zahlen sind mit Einheit formatiert und – wenn in den Einstellungen eingeschaltet – per HTML in den Zellen eingefärbt und rechtsbündig, am Ende steht eine Summenzeile. Zeigt dein Widget den HTML-Code statt Farben, schalte „Farben als HTML in den Zellen“ aus. Im Reiter **VIS** der Einstellungen legst du fest, welche Spalten erscheinen und welche fett sind und wonach sortiert wird (nach den echten Zahlen, nicht nach dem Text), und kannst zusätzlich getrennte Tabellen für Aktien (`total.jsonVisStocks`) und Krypto (`total.jsonVisCrypto`) mit eigener Summenzeile erzeugen lassen. `total.json` bleibt unverändert mit den reinen Zahlen (für Skripte).
+
+### Diagramme (Tag und Woche)
+
+Der Adapter sammelt den Verlauf des ganzen Depots selbst, ein History-Adapter ist dafür nicht nötig. Jeder Abruf ergibt einen Punkt; die Punkte bleiben bei einem Neustart erhalten.
+
+| Datenpunkt | Inhalt |
+|---|---|
+| `total.chartDay`, `total.chartWeek` | Wert des Depots, letzte 24 Stunden / 7 Tage |
+| `total.chartDayPercent`, `total.chartWeekPercent` | Gewinn/Verlust in % (nur Positionen mit Kaufkurs), letzte 24 Stunden / 7 Tage |
+
+Das Format ist `[{"ts": 1798444800000, "val": 12345.67}, …]`. Im Adapter **eCharts** den Datenpunkt als Datenquelle vom Typ JSON auswählen. Die Diagramme beginnen leer und füllen sich mit der Zeit. Bei Käufen oder Verkäufen springt der Wert – das ist dann keine Kursänderung. Für einzelne Positionen oder Gruppen (z. B. `total.cryptoValue`) einen History-Adapter für den Datenpunkt einschalten.
 
 ## Hinweis
 

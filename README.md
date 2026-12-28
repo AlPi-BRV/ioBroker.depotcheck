@@ -26,6 +26,7 @@ Shows the prices and the value of your **shares, ETFs, funds and crypto currenci
 - **Totals** of the whole depot: value, change today, profit/loss
 - Prices in other currencies (e.g. US shares in USD) are **converted** into the currency of the depot (EUR, USD, CHF or GBP)
 - Ready-made **HTML table for VIS** and the same table as JSON
+- **Charts**: course of the whole depot over the last 24 hours and 7 days as JSON, e.g. for eCharts
 - Update every 10, 20, 30 or 60 minutes
 - Only reads public prices – **no access to any bank or broker account**, no login needed
 
@@ -96,6 +97,8 @@ depotcheck.0
 │   ├── jsonVis            table as JSON, formatted for VIS
 │   ├── jsonVisStocks      same, shares & ETFs only (option)
 │   ├── jsonVisCrypto      same, crypto only (option)
+│   ├── chartDay, chartWeek   chart data: value, last 24 h / 7 days
+│   ├── chartDayPercent, chartWeekPercent   chart data: profit/loss in %
 │   └── html               ready-made table for VIS
 └── info
     ├── connection, lastUpdate, lastError
@@ -111,6 +114,17 @@ Use the widget **basic – String (unescaped)** with the object `depotcheck.0.to
 
 For JSON table widgets there is `depotcheck.0.total.jsonVis`: the columns already have names in the language of ioBroker (Name, Type, Qty, Price, Value, Today, Profit/loss, P/L %), numbers are formatted with unit, and – if switched on in the settings – colored and right-aligned via HTML in the cells, plus a total row at the end. If your widget shows the HTML code instead of colors, switch off "Colors as HTML in the cells". In the settings tab **VIS** you choose which columns are shown and which are bold and how the rows are sorted (by the real numbers, not the text), and you can additionally get separate tables for shares (`total.jsonVisStocks`) and crypto (`total.jsonVisCrypto`), each with its own total row. `total.json` stays unchanged with the raw numbers (for scripts).
 
+### Charts (day and week)
+
+The adapter collects the course of the whole depot itself, no history adapter is needed. Every update adds one point; the points survive a restart.
+
+| Data point | Content |
+|---|---|
+| `total.chartDay`, `total.chartWeek` | value of the depot, last 24 hours / 7 days |
+| `total.chartDayPercent`, `total.chartWeekPercent` | profit/loss in % (only positions with purchase price), last 24 hours / 7 days |
+
+The format is `[{"ts": 1798444800000, "val": 12345.67}, …]`. In the **eCharts** adapter choose the data point as data source of type JSON. The charts start empty and fill up over time. If you buy or sell, the value jumps – this is not a price change. For single positions or groups (e.g. `total.cryptoValue`) switch on a history adapter for the data point.
+
 ## Disclaimer
 
 This adapter only shows prices from public sources. They can be delayed, incomplete or wrong. It is **not an investment advice**.
@@ -121,6 +135,10 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.1-alpha.1 (2026-12-28)
+- New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts
+- Settings tab VIS uses the full width on phones
+
 ### 0.1.0 (2026-12-23)
 - First version for public testing in the forum; no functional changes since 0.0.4
 - Development: `@iobroker/adapter-dev` 2.0.0, TypeScript setting `moduleResolution` changed to `bundler`

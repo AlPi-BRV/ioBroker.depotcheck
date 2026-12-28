@@ -5,6 +5,7 @@ const { describe, it } = require('mocha');
 const { Yahoo, pickQuote, parseChart } = require('../lib/yahoo');
 const { CoinGecko, pickCoin } = require('../lib/coingecko');
 const { position, totals, parseNumber, isIsin, roundPrice } = require('../lib/portfolio');
+const chartData = require('../lib/chart');
 const { summaryHtml, summaryRows, summaryVisRows } = require('../lib/render');
 const { POSITION_STATES, TOTAL_STATES, LANGS } = require('../lib/datapoints');
 const { RateLimitError } = require('../lib/http');
@@ -376,6 +377,39 @@ describe('lib/render', () => {
         assert.strictEqual(rows[1]['Profit/loss'], '–');
         assert.strictEqual(rows[1]['P/L %'], '–');
         assert.ok(!JSON.stringify(rows).includes('<span'));
+    });
+});
+
+describe('lib/chart', () => {
+    const { restorePoints, addPoint, since, DAY, WEEK } = chartData;
+    const now = 1800000000000;
+    it('adds points and keeps one week', () => {
+        let list = [];
+        for (let ts = now - 8 * DAY; ts <= now; ts += 10 * 60 * 1000) {
+            list = addPoint(list, ts, 100);
+        }
+        assert.strictEqual(list.length, 7 * 144 + 1);
+        assert.strictEqual(list[0].ts, now - WEEK);
+        assert.strictEqual(since(list, now - DAY).length, 145);
+        assert.strictEqual(addPoint(list, now, null).length, list.length);
+    });
+
+    it('restores saved points and ignores unusable ones', () => {
+        const saved = [
+            { ts: now - 1000, val: 2 },
+            { ts: now - 2000, val: -1.5 },
+            { ts: now - WEEK - 1, val: 9 },
+            { ts: now + 1000, val: 9 },
+            { ts: now, val: null },
+            null,
+        ];
+        assert.deepStrictEqual(restorePoints(JSON.stringify(saved), now), [
+            { ts: now - 2000, val: -1.5 },
+            { ts: now - 1000, val: 2 },
+        ]);
+        for (const bad of [null, '', '{', '{}', '5']) {
+            assert.deepStrictEqual(restorePoints(bad, now), []);
+        }
     });
 });
 
