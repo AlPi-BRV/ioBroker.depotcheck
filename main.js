@@ -15,7 +15,7 @@ const { CoinGecko } = require('./lib/coingecko');
 const { RateLimitError } = require('./lib/http');
 const { position, totals, roundPrice, parseNumber, isIsin } = require('./lib/portfolio');
 const { POSITION_STATES, TOTAL_STATES, TOP, common, CURRENCY_SIGN } = require('./lib/datapoints');
-const { restorePoints, addPoint, since, DAY } = require('./lib/chart');
+const { restorePoints, addPoint, since, materialChart, DAY } = require('./lib/chart');
 const {
     VIS_COLUMNS,
     VIS_HIDDEN_DEFAULT,
@@ -569,12 +569,17 @@ class Depotcheck extends utils.Adapter {
         const point = fresh && t.value > 0;
         this.chartValue = addPoint(this.chartValue, now, point ? t.value : null);
         this.chartPercent = addPoint(this.chartPercent, now, point ? t.profitPercent : null);
+        const dayValue = since(this.chartValue, now - DAY);
+        const dayPercent = since(this.chartPercent, now - DAY);
+        const chartOpts = { lang: this.language, unit };
         const values = {
             ...t,
-            chartDay: JSON.stringify(since(this.chartValue, now - DAY)),
+            chartDay: JSON.stringify(dayValue),
             chartWeek: JSON.stringify(this.chartValue),
-            chartDayPercent: JSON.stringify(since(this.chartPercent, now - DAY)),
+            chartDayPercent: JSON.stringify(dayPercent),
             chartWeekPercent: JSON.stringify(this.chartPercent),
+            jsonChartDay: JSON.stringify(materialChart(dayValue, dayPercent, chartOpts)),
+            jsonChartWeek: JSON.stringify(materialChart(this.chartValue, this.chartPercent, chartOpts)),
             stocksValue: ts.value,
             stocksChange: ts.change,
             stocksChangePercent: ts.changePercent,

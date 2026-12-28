@@ -86,6 +86,7 @@ depotcheck.0
 │   ├── jsonVisCrypto      dasselbe, nur Krypto (Option)
 │   ├── chartDay, chartWeek   Diagrammdaten: Wert, letzte 24 h / 7 Tage
 │   ├── chartDayPercent, chartWeekPercent   Diagrammdaten: Gewinn/Verlust in %
+│   ├── jsonChartDay, jsonChartWeek   beide Kurven, fertig für das JSON Chart von Material Design
 │   └── html               fertige Tabelle für VIS
 └── info
     ├── connection, lastUpdate, lastError
@@ -109,8 +110,9 @@ Der Adapter sammelt den Verlauf des ganzen Depots selbst, ein History-Adapter is
 |---|---|
 | `total.chartDay`, `total.chartWeek` | Wert des Depots, letzte 24 Stunden / 7 Tage |
 | `total.chartDayPercent`, `total.chartWeekPercent` | Gewinn/Verlust in % (nur Positionen mit Kaufkurs), letzte 24 Stunden / 7 Tage |
+| `total.jsonChartDay`, `total.jsonChartWeek` | beide Kurven in einem Diagramm, fertig für das Widget **JSON Chart** der Material-Design-Widgets |
 
-Das Format ist `[{"ts": 1798444800000, "val": 12345.67}, …]`. Im Adapter **eCharts** den Datenpunkt als Datenquelle vom Typ JSON auswählen. Die Diagramme beginnen leer und füllen sich mit der Zeit. Bei Käufen oder Verkäufen springt der Wert – das ist dann keine Kursänderung. Für einzelne Positionen oder Gruppen (z. B. `total.cryptoValue`) einen History-Adapter für den Datenpunkt einschalten.
+Das Format der ersten vier ist `[{"ts": 1798444800000, "val": 12345.67}, …]`. Im Adapter **eCharts** den Datenpunkt als Datenquelle vom Typ JSON auswählen. Die Diagramme beginnen leer und füllen sich mit der Zeit. Bei Käufen oder Verkäufen springt der Wert – das ist dann keine Kursänderung. Das **Line History Chart** der Material-Design-Widgets liest kein JSON, es braucht einen History-Adapter (history, sql oder influxdb) am Datenpunkt, z. B. `total.value`. Für einzelne Positionen oder Gruppen (z. B. `total.cryptoValue`) einen History-Adapter für den Datenpunkt einschalten.
 
 ## Hinweis
 

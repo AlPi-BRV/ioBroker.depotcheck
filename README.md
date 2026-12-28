@@ -99,6 +99,7 @@ depotcheck.0
 │   ├── jsonVisCrypto      same, crypto only (option)
 │   ├── chartDay, chartWeek   chart data: value, last 24 h / 7 days
 │   ├── chartDayPercent, chartWeekPercent   chart data: profit/loss in %
+│   ├── jsonChartDay, jsonChartWeek   both curves, ready for the Material Design JSON Chart
 │   └── html               ready-made table for VIS
 └── info
     ├── connection, lastUpdate, lastError
@@ -122,8 +123,9 @@ The adapter collects the course of the whole depot itself, no history adapter is
 |---|---|
 | `total.chartDay`, `total.chartWeek` | value of the depot, last 24 hours / 7 days |
 | `total.chartDayPercent`, `total.chartWeekPercent` | profit/loss in % (only positions with purchase price), last 24 hours / 7 days |
+| `total.jsonChartDay`, `total.jsonChartWeek` | both curves in one chart, ready-made for the widget **JSON Chart** of the Material Design widgets |
 
-The format is `[{"ts": 1798444800000, "val": 12345.67}, …]`. In the **eCharts** adapter choose the data point as data source of type JSON. The charts start empty and fill up over time. If you buy or sell, the value jumps – this is not a price change. For single positions or groups (e.g. `total.cryptoValue`) switch on a history adapter for the data point.
+The format of the first four is `[{"ts": 1798444800000, "val": 12345.67}, …]`. In the **eCharts** adapter choose the data point as data source of type JSON. The charts start empty and fill up over time. If you buy or sell, the value jumps – this is not a price change. The **Line History Chart** of the Material Design widgets does not read JSON, it needs a history adapter (history, sql or influxdb) on the data point, e.g. `total.value`. For single positions or groups (e.g. `total.cryptoValue`) switch on a history adapter for the data point.
 
 ## Disclaimer
 
@@ -135,8 +137,8 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.1.1-alpha.1 (2026-12-28)
-- New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts
+### 0.1.1-alpha.2 (2026-12-28)
+- New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts; `total.jsonChartDay` / `total.jsonChartWeek` ready-made for the JSON Chart of the Material Design widgets
 - Settings tab VIS uses the full width on phones
 
 ### 0.1.0 (2026-12-23)

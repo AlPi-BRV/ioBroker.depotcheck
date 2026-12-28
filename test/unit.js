@@ -394,6 +394,26 @@ describe('lib/chart', () => {
         assert.strictEqual(addPoint(list, now, null).length, list.length);
     });
 
+    it('builds the data for the Material Design JSON Chart', () => {
+        const { materialChart } = chartData;
+        const c = materialChart([{ ts: now, val: 100 }], [{ ts: now, val: -5 }], { lang: 'de', unit: '€' });
+        assert.deepStrictEqual(
+            c.graphs.map(g => [g.legendText, g.data[0], g.yAxis_position, g.datalabel_show]),
+            [
+                ['Wert', { t: now, y: 100 }, 'left', false],
+                ['Gewinn/Verlust %', { t: now, y: -5 }, 'right', false],
+            ],
+        );
+        assert.strictEqual(materialChart([{ ts: now, val: 1 }], [], { lang: 'en', unit: '€' }).graphs.length, 1);
+        const week = [
+            { ts: now - WEEK, val: 1 },
+            { ts: now, val: 2 },
+        ];
+        assert.strictEqual(materialChart(week, [], { lang: 'de', unit: '€' }).graphs[0].xAxis_time_unit, 'day');
+        assert.strictEqual(c.graphs[0].xAxis_time_unit, undefined);
+        assert.deepStrictEqual(materialChart([], [], { lang: 'en', unit: '€' }), { graphs: [] });
+    });
+
     it('restores saved points and ignores unusable ones', () => {
         const saved = [
             { ts: now - 1000, val: 2 },
