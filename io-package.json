@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.1.1-alpha.3",
+    "version": "0.1.1-alpha.4",
     "news": {
-      "0.1.1-alpha.3": {
+      "0.1.1-alpha.4": {
         "en": "Test version (dev): course of the whole depot as chart data for 24 hours and 7 days (value and profit/loss in %), e.g. for eCharts, Material Design JSON Chart; time of the last share price; settings tab VIS uses the full width on phones",
         "de": "Testversion (dev): Verlauf des ganzen Depots als Diagrammdaten für 24 Stunden und 7 Tage (Wert und Gewinn/Verlust in %), z. B. für eCharts, Material Design JSON Chart; Zeitpunkt des letzten Aktienkurses; Reiter VIS nutzt auf dem Handy die volle Breite",
         "ru": "Тестовая версия (dev): динамика всего портфеля как данные для графиков за 24 часа и 7 дней (стоимость и прибыль/убыток в %), напр. для eCharts, Material Design JSON Chart; время последнего курса акций; вкладка VIS использует всю ширину на телефоне",

@@ -404,22 +404,20 @@ describe('lib/chart', () => {
 
     it('builds the data for the Material Design JSON Chart', () => {
         const { materialChart } = chartData;
-        const c = materialChart([{ ts: now, val: 100 }], [{ ts: now, val: -5 }], { lang: 'de', unit: '€' });
+        const opts = { lang: 'de', unit: '€' };
+        const [g, ...more] = materialChart([{ ts: now, val: 100 }], opts).graphs;
+        assert.strictEqual(more.length, 0);
         assert.deepStrictEqual(
-            c.graphs.map(g => [g.legendText, g.data[0], g.yAxis_position, g.datalabel_show]),
-            [
-                ['Wert', { t: now, y: 100 }, 'left', false],
-                ['Gewinn/Verlust %', { t: now, y: -5 }, 'right', false],
-            ],
+            [g.legendText, g.data[0], g.datalabel_show, g.xAxis_time_unit, g.yAxis_maximumDigits],
+            ['Depotwert', { t: now, y: 100 }, false, undefined, 2],
         );
-        assert.strictEqual(materialChart([{ ts: now, val: 1 }], [], { lang: 'en', unit: '€' }).graphs.length, 1);
         const week = [
-            { ts: now - WEEK, val: 1 },
-            { ts: now, val: 2 },
+            { ts: now - WEEK, val: 100 },
+            { ts: now, val: 200 },
         ];
-        assert.strictEqual(materialChart(week, [], { lang: 'de', unit: '€' }).graphs[0].xAxis_time_unit, 'day');
-        assert.strictEqual(c.graphs[0].xAxis_time_unit, undefined);
-        assert.deepStrictEqual(materialChart([], [], { lang: 'en', unit: '€' }), { graphs: [] });
+        const w = materialChart(week, opts).graphs[0];
+        assert.deepStrictEqual([w.xAxis_time_unit, w.yAxis_maximumDigits], ['day', 0]);
+        assert.deepStrictEqual(materialChart([], opts), { graphs: [] });
     });
 
     it('restores saved points and ignores unusable ones', () => {
