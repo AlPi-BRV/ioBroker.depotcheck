@@ -143,11 +143,12 @@ Yahoo is a trademark of Yahoo Inc., CoinGecko of Gecko Labs Pte. Ltd. This adapt
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.1.2-alpha.1 (2026-12-30)
+### 0.1.2 (2026-12-30)
 - Data points of positions that are no longer configured are kept if they have custom settings (e.g. history)
 - Role of the prices changed from `value.price` to the official role `value`
 - Interval, timeout and waiting time are limited in the code as well
 - Documentation in German linked in `io-package.json`
+- Errors during an update can no longer restart the adapter
 
 ### 0.1.1 (2026-12-30)
 - New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts; `total.jsonChartDay` / `total.jsonChartWeek` ready-made for the JSON Chart of the Material Design widgets

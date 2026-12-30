@@ -1,20 +1,20 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.1.2-alpha.1",
+    "version": "0.1.2",
     "news": {
-      "0.1.2-alpha.1": {
-        "en": "Test version (dev): data points with custom settings (e.g. history) are kept when a position is removed; official role for prices",
-        "de": "Testversion (dev): Datenpunkte mit eigenen Einstellungen (z. B. History) bleiben erhalten, wenn eine Position entfernt wird; offizielle Rolle für Kurse",
-        "ru": "Тестовая версия (dev): точки данных с пользовательскими настройками (напр. history) сохраняются при удалении позиции; официальная роль для курсов",
-        "pt": "Versão de teste (dev): os pontos de dados com definições próprias (p. ex. history) são mantidos quando uma posição é removida; função oficial para cotações",
-        "nl": "Testversie (dev): datapunten met eigen instellingen (bv. history) blijven behouden als een positie wordt verwijderd; officiële rol voor koersen",
-        "fr": "Version de test (dev) : les points de données avec réglages personnels (p. ex. history) sont conservés quand une position est supprimée ; rôle officiel pour les cours",
-        "it": "Versione di test (dev): i punti dati con impostazioni personali (ad es. history) restano quando una posizione viene rimossa; ruolo ufficiale per i prezzi",
-        "es": "Versión de prueba (dev): los puntos de datos con ajustes propios (p. ej. history) se conservan al eliminar una posición; rol oficial para las cotizaciones",
-        "pl": "Wersja testowa (dev): punkty danych z własnymi ustawieniami (np. history) pozostają po usunięciu pozycji; oficjalna rola dla kursów",
-        "uk": "Тестова версія (dev): точки даних із власними налаштуваннями (напр. history) зберігаються після видалення позиції; офіційна роль для курсів",
-        "zh-cn": "测试版（dev）：移除持仓时保留带有自定义设置（如 history）的数据点；价格使用官方角色"
+      "0.1.2": {
+        "en": "Data points with custom settings (e.g. history) are kept when a position is removed; official role for prices",
+        "de": "Datenpunkte mit eigenen Einstellungen (z. B. History) bleiben erhalten, wenn eine Position entfernt wird; offizielle Rolle für Kurse",
+        "ru": "Точки данных с пользовательскими настройками (напр. history) сохраняются при удалении позиции; официальная роль для курсов",
+        "pt": "Os pontos de dados com definições próprias (p. ex. history) são mantidos quando uma posição é removida; função oficial para cotações",
+        "nl": "Datapunten met eigen instellingen (bv. history) blijven behouden als een positie wordt verwijderd; officiële rol voor koersen",
+        "fr": "Les points de données avec réglages personnels (p. ex. history) sont conservés quand une position est supprimée ; rôle officiel pour les cours",
+        "it": "I punti dati con impostazioni personali (ad es. history) restano quando una posizione viene rimossa; ruolo ufficiale per i prezzi",
+        "es": "Los puntos de datos con ajustes propios (p. ej. history) se conservan al eliminar una posición; rol oficial para las cotizaciones",
+        "pl": "Punkty danych z własnymi ustawieniami (np. history) pozostają po usunięciu pozycji; oficjalna rola dla kursów",
+        "uk": "Точки даних із власними налаштуваннями (напр. history) зберігаються після видалення позиції; офіційна роль для курсів",
+        "zh-cn": "移除持仓时保留带有自定义设置（如 history）的数据点；价格使用官方角色"
       },
       "0.1.1": {
         "en": "Course of the whole depot as chart data for 24 hours and 7 days (value and profit/loss in %), e.g. for eCharts, Material Design JSON Chart; time of the last share price; settings tab VIS uses the full width on phones",
