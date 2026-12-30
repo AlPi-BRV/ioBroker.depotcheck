@@ -139,7 +139,7 @@ This adapter only shows prices from public sources. They can be delayed, incompl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.1.1-alpha.4 (2026-12-29)
+### 0.1.1 (2026-12-30)
 - New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts; `total.jsonChartDay` / `total.jsonChartWeek` ready-made for the JSON Chart of the Material Design widgets
 - New data points `total.stocksTime` / `total.stocksTimeText`: time of the last share price (after trading hours the close)
 - Settings tab VIS uses the full width on phones
