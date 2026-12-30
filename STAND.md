@@ -1,7 +1,7 @@
 # ioBroker.depotcheck – Arbeitsstand (Übergabe für neue Gespräche)
 
 Stand: 2026-12-30, Version 0.1.1 (Release v0.1.1 auf main, von Alex nach Test von alpha.4 freigegeben)
-main = dev = 0.1.1 (Diagrammdaten Tag/Woche; Zeitpunkt des letzten Aktienkurses total.stocksTime/-Text; Reiter VIS auf dem Handy in voller Breite); Forum-Testthread (28.12.: noch keine Antworten): https://forum.iobroker.net/topic/86151/test-adapter-depotcheck-v0.1.x-aktien-etfs-krypto
+main = 0.1.1, auf npm seit 30.12.; dev = 0.1.2-alpha.0 (Funde aus der Prüfung nach Checkliste V3.5 behoben); 0.1.1 = (Diagrammdaten Tag/Woche; Zeitpunkt des letzten Aktienkurses total.stocksTime/-Text; Reiter VIS auf dem Handy in voller Breite); Forum-Testthread (28.12.: noch keine Antworten): https://forum.iobroker.net/topic/86151/test-adapter-depotcheck-v0.1.x-aktien-etfs-krypto
 Auf Alex' ioBroker getestet (16.12.): Yahoo (Rheinmetall per ISIN → RHM.DE) und CoinGecko (BTC) liefern Kurse, Werte und Summen stimmen
 Repository: https://github.com/AlPi-BRV/ioBroker.depotcheck
 Autor: Alexander Pietz <alex@1-5worlds.de>
@@ -56,6 +56,7 @@ Vorbild-Adapter ioBroker.yahoo-stock-market wird nicht mehr gepflegt (letzte Ver
 - Optional: Eintrag in ioBroker.repositories (Fork AlPi-BRV/ioBroker.repositories) vorbereiten, damit der Adapter im Admin erscheint; npm-Mitbesitzer bluefox ist gesetzt; für Stable braucht es zusätzlich Rückmeldungen im Forum-Testthread
 
 ## Offen / zu prüfen
+- 30.12.: Aufnahme ins Latest beantragt (ioBroker.repositories PR #7655); Prüfung mit dem Skill review-adapter-for-io-broker (iobroker-bot-orga/myClaude) gemacht; Funde auf dev behoben: common.custom beim Aufräumen schützen, value.price → value (steht nicht in stateroles.md), common.docs, README-Reihenfolge (Changelog, License zuletzt), Grenzen für Intervall/Timeout, run() fängt Fehler ab. Danach Release 0.1.2 und kurze Nachprüfung
 - 28.12. (0.1.1): Diagrammdaten auf Alex' Wunsch, bewusst nur fürs Gesamtdepot (alles andere per History-Adapter); Diagramme beginnen leer, kein Nachladen alter Kurse
 - Versionen auf dev: Vorabversion, nach 0.1.1 weiter mit 0.1.2-alpha.0, bei jedem Push auf dev N hochzählen (io-package.json + package.json + package-lock.json, News-Eintrag mitziehen), damit Alex im Admin sieht, ob der dev-Stand installiert ist; beim Release auf die echte Version umstellen und alpha-News entfernen
 - 19.12. (dev): total.stocksChange/-Percent, total.cryptoChange/-Percent; optionale Spalte „Heute €“ (dayValue, standardmäßig aus) gegen Verwechslung in der Summenzeile (Heute % vs. G/V seit Kauf); Sortierung zusätzlich nach Stückzahl, Kurs, Heute (Betrag)

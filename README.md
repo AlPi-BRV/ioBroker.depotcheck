@@ -133,12 +133,22 @@ The format of the first four is `[{"ts": 1798444800000, "val": 12345.67}, …]`.
 
 This adapter only shows prices from public sources. They can be delayed, incomplete or wrong. It is **not an investment advice**.
 
+## Trademarks
+
+Yahoo is a trademark of Yahoo Inc., CoinGecko of Gecko Labs Pte. Ltd. This adapter is not affiliated with or endorsed by them.
+
 ## Changelog
 
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.2-alpha.0 (2026-12-30)
+- Data points of positions that are no longer configured are kept if they have custom settings (e.g. history)
+- Role of the prices changed from `value.price` to the official role `value`
+- Interval, timeout and waiting time are limited in the code as well
+- Documentation in German linked in `io-package.json`
+
 ### 0.1.1 (2026-12-30)
 - New data points for charts of the whole depot: `total.chartDay` / `total.chartWeek` (value) and `total.chartDayPercent` / `total.chartWeekPercent` (profit/loss in %), e.g. for eCharts; `total.jsonChartDay` / `total.jsonChartWeek` ready-made for the JSON Chart of the Material Design widgets
 - New data points `total.stocksTime` / `total.stocksTimeText`: time of the last share price (after trading hours the close)
@@ -164,10 +174,6 @@ This adapter only shows prices from public sources. They can be delayed, incompl
 
 ### 0.0.1 (2026-12-16)
 - First version: prices of shares, ETFs and funds (by ISIN or WKN, Yahoo Finance) and crypto currencies (CoinGecko), value, change today and profit/loss per position and for the whole depot; HTML table for VIS
-
-## Trademarks
-
-Yahoo is a trademark of Yahoo Inc., CoinGecko of Gecko Labs Pte. Ltd. This adapter is not affiliated with or endorsed by them.
 
 ## License
 

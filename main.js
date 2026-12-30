@@ -29,6 +29,21 @@ const {
 const INTERVALS = [10, 20, 30, 60]; // minutes
 const REFRESH_PAUSE = 60 * 1000; // manual refresh at most once per minute
 const REQUEST_PAUSE = 300; // ms between two Yahoo requests
+const MAX_DELAY = 24 * 60 * 60 * 1000; // longest time until the next update
+
+/**
+ * Number from the configuration within its limits (the check in the admin alone is not enough).
+ *
+ * @param {any} value configured value
+ * @param {number} def default for missing or invalid values
+ * @param {number} min lower limit
+ * @param {number} max upper limit
+ * @returns {number} usable number
+ */
+function limited(value, def, min, max) {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? Math.min(Math.max(n, min), max) : def;
+}
 
 class Depotcheck extends utils.Adapter {
     /** @param {Partial<utils.AdapterOptions>} [options] adapter options */
@@ -48,16 +63,18 @@ class Depotcheck extends utils.Adapter {
         this.chartPercent = [];
         /** object ids created in this run of the adapter */
         this.created = new Set();
+        /** no longer configured positions that stay because of user settings (logged only once) */
+        this.kept = new Set();
+        this.stopped = false;
         this.language = 'en';
     }
 
     async onReady() {
         const c = this.config;
-        const iv = Number(c.interval) || 30;
-        this.interval = INTERVALS.includes(iv) ? iv : Math.max(10, iv);
+        this.interval = limited(c.interval, 30, INTERVALS[0], INTERVALS[INTERVALS.length - 1]);
         this.currency = String(c.currency || 'EUR').toUpperCase();
         this.exchange = EXCHANGES[c.exchange] ? c.exchange : 'GER';
-        const timeout = Math.max(Number(c.timeout) || 15, 3) * 1000;
+        const timeout = limited(c.timeout, 15, 3, 120) * 1000;
         this.yahoo = new Yahoo({ timeout });
         this.coingecko = new CoinGecko({ timeout, apiKey: c.cgApiKey || '' });
 
@@ -94,7 +111,7 @@ class Depotcheck extends utils.Adapter {
                 'Tip: a free CoinGecko Demo API key (coingecko.com/en/developers/dashboard) makes the crypto prices more reliable',
             );
         }
-        await this.poll();
+        await this.run();
     }
 
     /**
@@ -189,12 +206,24 @@ class Depotcheck extends utils.Adapter {
     }
 
     schedule() {
+        if (this.stopped) {
+            return;
+        }
         this.timer && this.clearTimeout(this.timer);
         let delay = this.interval * 60 * 1000;
         if (this.pausedUntil > Date.now()) {
             delay = Math.max(delay, this.pausedUntil - Date.now() + 5000);
         }
-        this.timer = this.setTimeout(() => this.poll(), delay);
+        this.timer = this.setTimeout(() => this.run(), Math.min(delay, MAX_DELAY));
+    }
+
+    /** One update; never rejects (called from the timer and the state change handler). */
+    async run() {
+        try {
+            await this.poll();
+        } catch (e) {
+            this.log.error(`Update failed: ${e.message}`);
+        }
     }
 
     async poll() {
@@ -651,7 +680,18 @@ class Depotcheck extends utils.Adapter {
             }
             for (const row of objs.rows) {
                 const rel = row.id.slice(this.namespace.length + 1);
-                if (rel.split('.').length === 2 && !keep.has(rel)) {
+                if (keep.has(rel)) {
+                    this.kept.delete(rel);
+                } else if (rel.split('.').length === 2) {
+                    if (await this.hasCustom(rel)) {
+                        if (!this.kept.has(rel)) {
+                            this.kept.add(rel);
+                            this.log.warn(
+                                `${rel} is no longer configured, but its data points have custom settings (e.g. history) – they are kept. Remove these settings or delete the data points by hand if you do not need them any more`,
+                            );
+                        }
+                        continue;
+                    }
                     this.log.info(`${rel} is no longer configured – removing its data points`);
                     await this.delObjectAsync(rel, { recursive: true });
                     for (const id of [...this.created]) {
@@ -665,6 +705,27 @@ class Depotcheck extends utils.Adapter {
     }
 
     /**
+     * Custom settings of the user (history, sql, influxdb …) on a position? They would be lost with the objects.
+     *
+     * @param {string} rel channel id (stocks.X / crypto.Y)
+     * @returns {Promise<boolean>} true = do not delete
+     */
+    async hasCustom(rel) {
+        try {
+            const objs = await this.getObjectViewAsync('system', 'state', {
+                startkey: `${this.namespace}.${rel}.`,
+                endkey: `${this.namespace}.${rel}.\u9999`,
+            });
+            return objs.rows.some(row => {
+                const custom = row.value && row.value.common && row.value.common.custom;
+                return !!custom && Object.keys(custom).length > 0;
+            });
+        } catch {
+            return true; // not readable: better keep than lose
+        }
+    }
+
+    /**
      * @param {string} id state id
      * @param {ioBroker.State | null | undefined} state state
      */
@@ -673,21 +734,21 @@ class Depotcheck extends utils.Adapter {
             return;
         }
         if (id === `${this.namespace}.info.refresh` && state.val) {
-            this.setState('info.refresh', false, true);
+            this.setState('info.refresh', false, true).catch(e => this.log.warn(`info.refresh: ${e.message}`));
             if (Date.now() - this.lastRun < REFRESH_PAUSE) {
                 this.log.info('Manual update ignored – the last update was less than a minute ago');
                 return;
             }
-            this.poll();
+            this.run();
         }
     }
 
     /** @param {() => void} callback done */
     onUnload(callback) {
         try {
+            this.stopped = true;
             this.timer && this.clearTimeout(this.timer);
-            callback();
-        } catch {
+        } finally {
             callback();
         }
     }
