@@ -34,7 +34,7 @@ Shows the prices and the value of your **shares, ETFs, funds and crypto currenci
 
 | What | Source | Key | Limits |
 |---|---|---|---|
-| Shares, ETFs, funds, exchange rates | Yahoo Finance | not needed | no official API, no fixed limit; one request per position and update |
+| Shares, ETFs, funds, exchange rates | [Yahoo Finance](https://finance.yahoo.com) | not needed | no official API, no fixed limit; one request per position and update |
 | Crypto currencies | [CoinGecko](https://www.coingecko.com) | optional, free Demo API key | all coins in **one** request per update; with key 10,000 requests per month |
 
 Prices of free sources are usually **delayed by about 15 minutes**. Yahoo Finance has no official API – if Yahoo changes something, the adapter may need an update.
@@ -143,7 +143,7 @@ Yahoo is a trademark of Yahoo Inc., CoinGecko of Gecko Labs Pte. Ltd. This adapt
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.1.2-alpha.0 (2026-12-30)
+### 0.1.2-alpha.1 (2026-12-30)
 - Data points of positions that are no longer configured are kept if they have custom settings (e.g. history)
 - Role of the prices changed from `value.price` to the official role `value`
 - Interval, timeout and waiting time are limited in the code as well

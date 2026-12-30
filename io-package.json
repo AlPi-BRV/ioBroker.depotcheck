@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "depotcheck",
-    "version": "0.1.2-alpha.0",
+    "version": "0.1.2-alpha.1",
     "news": {
-      "0.1.2-alpha.0": {
+      "0.1.2-alpha.1": {
         "en": "Test version (dev): data points with custom settings (e.g. history) are kept when a position is removed; official role for prices",
         "de": "Testversion (dev): Datenpunkte mit eigenen Einstellungen (z. B. History) bleiben erhalten, wenn eine Position entfernt wird; offizielle Rolle für Kurse",
         "ru": "Тестовая версия (dev): точки данных с пользовательскими настройками (напр. history) сохраняются при удалении позиции; официальная роль для курсов",
